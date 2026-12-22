@@ -56,7 +56,10 @@ main{padding-block:22px}
 .day .f{--s:32px;border-width:2px}.day .row{gap:5px}.day strong{font:24px/1 "Secular One",Arial;text-align:end}.day small{display:block;color:var(--soft);font-size:14px}
 .times{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 </style>
-<section id="t-free" hidden><h2>מתי נפגשים?</h2>
+<section id="t-free" hidden><div id="cal"><h2 style="font-size:24px">המשמרות שלי</h2>
+<div class="wk"><button data-a="wk" data-v="-7">הקודם</button><b id="wklabel"></b><button data-a="wk" data-v="7">הבא</button></div>
+<p class="soft" style="margin-bottom:12px">לוחצים על משמרת לסימון או ביטול. מה שלא מסומן נחשב פנוי.</p><div id="grid"></div>
+<div id="mine" style="margin-top:14px"></div></div><h2 style="margin-top:32px">מתי נפגשים?</h2>
 <div class="row" id="presets" style="margin-block:14px"></div>
 <details><summary class="soft" style="min-height:32px;cursor:pointer">שעות אחרות</summary><div class="times"><label>משעה<input type="time" id="wa" value="19:00"></label><label>עד שעה<input type="time" id="wb" value="23:00"></label></div></details>
 <div id="best"></div><p class="soft">צבעוני: פנוי. אפור: במשמרת. מקווקו: עוד לא עדכן. לחיצה על יום מציגה שעות.</p><div id="days"></div></section>
@@ -66,20 +69,17 @@ main{padding-block:22px}
 .meet h3{font-size:28px}.ans{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ans button{padding:8px 4px}
 .chk{display:flex;gap:10px;align-items:center;min-height:44px}.car{background:var(--pale);border-radius:14px;padding:12px;display:grid;gap:10px}.warn{color:var(--hot);font-weight:500}
 .sec{border-top:1.5px solid var(--line);padding-top:12px}.sec summary{font:20px/1.3 "Secular One",Arial;cursor:pointer;min-height:36px}.sec>div{display:grid;gap:2px;margin-top:6px}
-.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;border-bottom:1px solid var(--line);padding-block:6px}.it .f{--s:28px;border-width:2px;font-size:12px}.it button{padding:6px 10px;font-size:15px}.x{border:0!important;color:var(--soft)}.sec>div>.row{margin-top:10px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;border-bottom:1px solid var(--line);padding-block:6px}.it .f{--s:28px;border-width:2px;font-size:12px}.it button{padding:6px 10px;font-size:15px}.st{display:flex;align-items:center;gap:8px}.st button{width:44px;font-size:20px!important}.x{border:0!important;color:var(--soft)}.sec>div>.row{margin-top:10px}
 .empty{background:var(--pale);border-radius:20px;padding:28px 20px;margin-top:18px}
 </style>
 <section id="t-meet" hidden><h2>מפגשים וטיולים</h2><div id="meets"></div></section>
 
 <style>
-.wk{display:flex;justify-content:space-between;align-items:center;margin-block:14px}#grid{display:grid;grid-template-columns:56px repeat(4,minmax(0,1fr));gap:5px;align-items:center}#grid span{text-align:center;line-height:1.2}#grid button{font-size:15px}#grid .all{background:none;border-color:var(--line);font-size:14px}#grid .all[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}#grid small{display:block;font-size:13px;color:var(--soft)}#grid .dy{text-align:start}#grid button{min-height:50px;padding:4px;background:var(--pale);border-color:transparent}#grid .now{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.wk{display:flex;justify-content:space-between;align-items:center;margin-block:14px}#grid{display:grid;grid-template-columns:56px repeat(4,minmax(0,1fr));gap:4px;align-items:center}#cal .wk{margin-block:8px}#cal .wk button,#mine button{min-height:38px;padding:4px 12px;font-size:15px}#grid span{text-align:center;line-height:1.2}#grid button{font-size:15px}#grid .all{background:none;border-color:var(--line);font-size:14px}#grid .all[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}#grid small{display:block;font-size:13px;color:var(--soft)}#grid .dy{text-align:start;font-size:14px;line-height:1.1}#grid .dy small{font-size:13px}#grid button{min-height:36px;padding:2px;border-radius:9px;background:var(--pale);border-color:transparent}#grid .now{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
 #grid [aria-pressed=true]{font-weight:700}#grid [data-k="0"][aria-pressed=true]{background:var(--sun);color:#04101f}#grid [data-k="1"][aria-pressed=true]{background:#4a95ff;color:#04101f}#grid [data-k="2"][aria-pressed=true]{background:#1b3f96;color:#fff}
 .sh{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid var(--line);padding-block:8px;gap:8px}
 </style>
-<section id="t-mine" hidden><h2>המשמרות שלי</h2>
-<div class="wk"><button data-a="wk" data-v="-7">הקודם</button><b id="wklabel"></b><button data-a="wk" data-v="7">הבא</button></div>
-<p class="soft" style="margin-bottom:12px">לחיצה מסמנת משמרת, לחיצה נוספת מבטלת. "כל היום" מסמן שאין מה לדבר על היום הזה. נשמר לבד. מה שלא מסומן נחשב פנוי.</p><div id="grid"></div>
-<div id="mine" style="margin-top:14px"></div></section>
+
 
 <style>
 #my{background:var(--pale);border-radius:20px;padding:16px;margin-top:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}#my .f{--s:104px;border-width:5px}#my .row{margin-top:10px}#crew{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:16px}#crew button{flex-direction:column;padding:16px 8px;border-radius:20px}#crew .f{--s:92px;border-width:5px}
@@ -88,7 +88,7 @@ main{padding-block:22px}
 </main>
 
 <style>
-nav{position:fixed;inset:auto 0 0 0;background:var(--bg);border-top:1.5px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}nav .w{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding-block:8px}nav button{border:0;padding:6px 2px;font-size:15px}
+nav{position:fixed;inset:auto 0 0 0;background:var(--bg);border-top:1.5px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}nav .w{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding-block:8px}nav button{border:0;padding:6px 2px;font-size:15px}
 dialog{border:0;border-radius:22px;background:var(--bg);color:var(--ink);width:min(480px,calc(100vw - 24px));max-height:88vh;overflow:auto;padding:20px}dialog::backdrop{background:#0009}dialog form,dialog>div{display:grid;gap:14px}
 #toast{position:fixed;inset:auto 16px 88px;margin:auto;width:fit-content;max-width:90%;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px}
 #spin{display:grid;place-items:center;gap:10px;text-align:center}#spin .f{--s:150px;border-width:7px}#cands button{flex-direction:column;padding:8px}
@@ -97,11 +97,12 @@ dialog{border:0;border-radius:22px;background:var(--bg);color:var(--ink);width:m
 #fab{position:fixed;left:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));width:64px;height:64px;border-radius:50%;padding:0;box-shadow:0 4px 14px #0007}#fab svg{width:30px}
 #types{display:grid;grid-template-columns:1fr 1fr;gap:10px}#types button{flex-direction:column;align-items:flex-start;text-align:start;padding:14px;gap:2px;border-radius:16px;justify-content:start}#types b{font:20px/1.2 "Secular One",Arial}#types button{background:var(--t);color:#fff;border-color:transparent}#types small{color:inherit;font-weight:400;font-size:14px}
 </style><button id="fab" class="go" data-a="newmeet" aria-label="ליזום מפגש או טיול" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button>
-<nav id="nav" hidden><div class="w"><button data-a="tab" data-v="free">מי פנוי</button><button data-a="tab" data-v="meet">מפגשים</button><button data-a="tab" data-v="mine">משמרות</button><button data-a="tab" data-v="crew">החבר'ה</button></div></nav>
+<nav id="nav" hidden><div class="w"><button data-a="tab" data-v="free">ראשי</button><button data-a="tab" data-v="meet">מפגשים</button><button data-a="tab" data-v="crew">החבר'ה</button></div></nav>
 
 <dialog id="d-day"><div id="daybox"></div></dialog>
 <dialog id="d-type"><div><h3>מה מתכננים?</h3><div id="types"></div><button data-a="close">ביטול</button></div></dialog>
-<dialog id="d-add"><form id="addf"><h3 id="ah"></h3><label><span id="al"></span><input id="at" maxlength="100" required></label><label id="apw" class="chk"><input id="ap" type="checkbox">כל אחד מביא לעצמו</label><label class="alo">קישור (לא חובה)<input id="au" type="url" maxlength="500" placeholder="https://" dir="ltr"></label><label class="alo">מחיר (לא חובה)<input id="ac" maxlength="40"></label><div class="row"><button class="go">להוסיף</button><button type="button" data-a="close">ביטול</button></div></form></dialog>
+<dialog id="d-item"><form id="itf"><h3>עריכת פריט</h3><label>שם<input id="it" maxlength="100" required></label><div class="times"><label><span id="iql">כמה צריך?</span><input id="iq" type="number" min="1" max="999" inputmode="numeric" required></label><label id="imw">כמה אני מביא/ה?<input id="im" type="number" min="0" max="999" inputmode="numeric" required></label></div><label>הערות<textarea id="ino" rows="2" maxlength="200" placeholder="גודל, סוג, איפה קונים"></textarea></label><div class="row"><button class="go">לשמור</button><button type="button" data-a="close">ביטול</button><button type="button" data-a="delitem">למחוק</button></div></form></dialog>
+<dialog id="d-add"><form id="addf"><h3 id="ah"></h3><label><span id="al"></span><input id="at" maxlength="100" required></label><label class="glo">כמה צריך?<input id="aq" type="number" min="1" max="999" value="1" inputmode="numeric"></label><label class="glo">הערות (לא חובה)<input id="an" maxlength="200"></label><label id="apw" class="chk"><input id="ap" type="checkbox">כל אחד מביא לעצמו</label><label class="alo">קישור (לא חובה)<input id="au" type="url" maxlength="500" placeholder="https://" dir="ltr"></label><label class="alo">מחיר (לא חובה)<input id="ac" maxlength="40"></label><div class="row"><button class="go">להוסיף</button><button type="button" data-a="close">ביטול</button></div></form></dialog>
 <dialog id="d-meet"><form id="meetf"><h3 id="mh">מפגש חדש</h3>
 <label>מה עושים?<input id="mt" maxlength="60" required placeholder="על האש, פאב, סרט"></label>
 <p id="mk" class="soft"></p><div class="times"><label>תאריך<input id="md" type="date" required></label><label id="m2w">עד תאריך<input id="m2" type="date"></label></div>
@@ -1451,7 +1452,7 @@ const when=x=>{const n=dn(x.date),k=x.date2&&x.date2>x.date?dn(x.date2):0;return
 const uidn=()=>Math.random().toString(36).slice(2,10),items=o=>Object.entries(o||{}).filter(([,v])=>v&&!v.x).map(([id,v])=>({...v,id})).sort((a,b)=>(a.o||0)-(b.o||0));
 const avail=x=>{const w=mspan(x),c={free:[],busy:[],unk:[]};for(const m of S.members){let k=1;for(let n=wkOf(dn(x.date));n<=dn(x.date2||x.date);n+=7)if(!weekDoc(m.id,n))k=0;c[hits(m.id,w).length?'busy':k?'free':'unk'].push(m)}return c};
 const S={members:[],weeks:[],meets:[],rsvps:[]},live={};
-let db,assets,uid=null,canW=true,tab='free',week=wkOf(today()),fresh=false,editMeet=null,mType='other',addTo=null,wantDay=0,editMem=null,photo=null,carMeet=null,cands=[],q=Promise.resolve(),timer,tt;
+let db,assets,uid=null,canW=true,tab='free',week=wkOf(today()),fresh=false,editMeet=null,mType='other',addTo=null,editItem=null,wantDay=0,editMem=null,photo=null,carMeet=null,cands=[],q=Promise.resolve(),timer,tt;
 const PRE=[['ערב','19:00','23:00'],['צהריים','12:00','17:00'],['בוקר','08:00','12:00'],['כל היום','09:00','23:00']];
 
 const me=()=>uid&&S.members.find(m=>m.uid===uid),mem=id=>S.members.find(m=>m.id===id);
@@ -1467,17 +1468,17 @@ function render(){
   if(!live.any)return;
   const m=me();$('mebtn').innerHTML=m?face(m,'',m.photo?'':'<i>+</i>'):'';if(m&&fresh){fresh=false;if(!m.photo&&assets){openMem(m);$('ph').textContent='ברוכים הבאים! נשאר לבחור תמונה'}}
   $('join').hidden=!!m||!uid;$('nav').hidden=!m&&!!uid;$('fab').hidden=!m||!canW;
-  for(const t of['free','meet','mine','crew'])$('t-'+t).hidden=(!m&&!!uid)||tab!==t;
+  for(const t of['free','meet','crew'])$('t-'+t).hidden=(!m&&!!uid)||tab!==t;
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===tab));
   if(!m&&uid){const fr=S.members;$('joinp').textContent=fr.length?'בחרו את עצמכם מהרשימה, או הוסיפו שם חדש.':'הוסיפו את השם שלכם ומתחילים.';$('joinlist').innerHTML=fr.map(x=>`<button data-a="claim" data-v="${esc(x.id)}">${face(x)} ${esc(x.name)}</button>`).join('');return}
-  ({free:rFree,meet:rMeet,mine:rMine,crew:rCrew})[tab]();
+  ({free:()=>{rMine();rFree()},meet:rMeet,crew:rCrew})[tab]();
 }
 function rFree(){
   const a=$('wa').value||'19:00',b=$('wb').value||'23:00',t=today();
   $('presets').innerHTML=PRE.map((p,i)=>`<button data-a="pre" data-v="${i}" aria-pressed="${p[1]===a&&p[2]===b}">${p[0]}</button>`).join('');
   const L=Array.from({length:14},(_,i)=>{const n=t+i,w=span(n,a,b),st=S.members.map(m=>[m,stat(m,n,w)]);return{n,st,past:w[1]<=now(),c:st.filter(x=>x[1]==='free').length}});
   const best=L.filter(d=>!d.past).reduce((x,d)=>!x||d.c>x.c?d:x,null),N=S.members.length;
-  $('best').innerHTML=best&&best.c?`<span>הכי הרבה פנויים</span><b>יום ${DN[dow(best.n)]}, ${dm(best.n)}</b><span>${best.c} מתוך ${N} פנויים, ${esc(a)} עד ${esc(b)}</span><div class="row">${best.st.filter(x=>x[1]==='free').map(x=>face(x[0])).join('')}</div><button class="go" data-a="newmeet" data-v="${best.n}">ליזום מפגש ביום הזה</button>`:`<b style="font-size:32px">עוד אין משמרות</b><span>ברגע שמישהו יעדכן את השבוע שלו, המועד הטוב ביותר יופיע כאן.</span><button class="go" data-a="tab" data-v="mine">לעדכן את המשמרות שלי</button>`;
+  $('best').innerHTML=best&&best.c?`<span>הכי הרבה פנויים</span><b>יום ${DN[dow(best.n)]}, ${dm(best.n)}</b><span>${best.c} מתוך ${N} פנויים, ${esc(a)} עד ${esc(b)}</span><div class="row">${best.st.filter(x=>x[1]==='free').map(x=>face(x[0])).join('')}</div><button class="go" data-a="newmeet" data-v="${best.n}">ליזום מפגש ביום הזה</button>`:`<b style="font-size:32px">עוד אין משמרות</b><span>ברגע שמישהו יעדכן את השבוע שלו, המועד הטוב ביותר יופיע כאן.</span>`;
   $('days').innerHTML=L.map(d=>`<button class="day" data-a="day" data-v="${d.n}"><span>${d.n===t?'היום':DN[dow(d.n)]}<small>${dm(d.n)}</small></span><span class="row">${d.st.map(x=>face(x[0],x[1])).join('')}</span><strong>${d.c}/${N}</strong></button>`).join('');
 }
 function dayBox(n){
@@ -1487,8 +1488,11 @@ function dayBox(n){
 const rs=(id,st)=>S.rsvps.filter(r=>r.meet===id&&r.st===st&&mem(r.m)),faces=l=>l.map(r=>face(mem(r.m),'',r.plus&&r.st!=='no'?'<i>+1</i>':'')).join('');
 const shut=new Set(),sec=(x,k,t,h)=>`<details class="sec" data-k="${esc(x.id+k)}" ${shut.has(x.id+k)?'':'open'}><summary>${t}</summary><div>${h}</div></details>`;
 const btn=(x,a,k,i,t,on)=>`<button data-a="${a}" data-v="${esc(x.id)}" data-k="${k}" data-i="${esc(i)}" ${on===undefined?'':`aria-pressed="${!!on}"`}>${t}</button>`,rmv=(x,k,i,t)=>`<button class="x" data-a="rem" data-v="${esc(x.id)}" data-k="${k}" data-i="${esc(i)}" aria-label="להסיר ${esc(t)}">✕</button>`,who=g=>S.members.filter(m=>g.w?.[m.id]);
-function gear(x,m){const l=items(x.gear),sh=l.filter(g=>!g.p),pr=l.filter(g=>g.p),ln=(g,t)=>`<div class="it"><span>${esc(g.t)} ${g.p?`<span class="soft">ארזו: ${who(g).length}</span>`:who(g).map(z=>face(z)+` <span class="soft">${esc(z.name)}</span>`).join(' ')}</span>${m?btn(x,'take','gear',g.id,t,g.w?.[m.id]):'<span></span>'}${rmv(x,'gear',g.id,g.t)}</div>`;
-  return sec(x,'gear',`רשימת ציוד: ${sh.filter(g=>who(g).length).length} מתוך ${sh.length} שובצו`,sh.map(g=>ln(g,'עליי')).join('')+(pr.length?`<b style="margin-top:12px">כל אחד לעצמו</b>`+pr.map(g=>ln(g,'ארזתי')).join(''):'')+`<div class="row">${btn(x,'add','gear','','להוסיף פריט')}</div>`)}
+const cnt=(g,id)=>+g.w?.[id]||0,have=g=>who(g).reduce((a,z)=>a+cnt(g,z.id),0),need=g=>Math.max(1,+g.q||1),pen=(x,g)=>`<button class="x" data-a="item" data-v="${esc(x.id)}" data-i="${esc(g.id)}" aria-label="לערוך ${esc(g.t)}"><svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></button>`;
+function gear(x,m){const l=items(x.gear),sh=l.filter(g=>!g.p),pr=l.filter(g=>g.p),nt=g=>g.n?`<br><span class="soft">${esc(g.n)}</span>`:'',
+  ls=g=>{const h=have(g),n=need(g),c=m?cnt(g,m.id):0;return `<div class="it"><span><b style="font-weight:500">${esc(g.t)}</b>${n>1||h>1?` <span class="${h<n?'warn':'soft'}" style="font-size:14px">${h} מתוך ${n}</span>`:''}${nt(g)}${h?`<br>${who(g).map(z=>face(z)+` <span class="soft">${esc(z.name)}${cnt(g,z.id)>1?' ×'+cnt(g,z.id):''}</span>`).join(' ')}`:''}</span>${!m?'<span></span>':c&&(n>1||c>1)?`<span class="st">${btn(x,'qty','-1',g.id,'−').replace('<button','<button aria-label="להביא אחד פחות"')}<b>${c}</b>${btn(x,'qty','1',g.id,'+').replace('<button','<button aria-label="להביא עוד אחד"')}</span>`:btn(x,'take','gear',g.id,'עליי',c)}${pen(x,g)}</div>`},
+  lp=g=>`<div class="it"><span>${esc(g.t)}${need(g)>1?' ×'+need(g):''} <span class="soft">ארזו: ${who(g).length}</span>${nt(g)}</span>${m?btn(x,'take','gear',g.id,'ארזתי',g.w?.[m.id]):'<span></span>'}${pen(x,g)}</div>`;
+  return sec(x,'gear',`רשימת ציוד: ${sh.filter(g=>have(g)>=need(g)).length} מתוך ${sh.length} שובצו`,sh.map(ls).join('')+(pr.length?`<b style="margin-top:12px">כל אחד לעצמו</b>`+pr.map(lp).join(''):'')+`<div class="row">${btn(x,'add','gear','','להוסיף פריט')}</div>`)}
 const LG=[['go','הלוך','ride'],['back','חזור','rideb']],inLeg=(z,g)=>!z.leg||z.leg===g,rideOf=(z,f)=>f==='rideb'?z.rideb??z.ride:z.ride;
 function legs(x,m,r){return `<div style="display:grid;gap:8px"><b>איך נוסעים?</b><div class="ans">${[['','הלוך ושוב'],['go','רק בהלוך'],['back','רק בחזור']].map(([k,t])=>btn(x,'leg',k,'',t,(r.leg||'')===k)).join('')}</div>${r.leg?`<b>נוסעים איתכם רק ב${r.leg==='go'?'הלוך':'חזור'}. עם רכב?</b><div class="ans" style="grid-template-columns:1fr 1fr">${btn(x,'own','y','','עם רכב',r.own==='y')}${btn(x,'own','n','','בלי רכב',r.own==='n')}</div>`:''}</div>`}
 const oneway=y=>LG.map(([g,t])=>{const l=y.filter(z=>z.leg===g);return l.length?`<p class="soft">רק ב${t}: ${l.map(z=>esc(mem(z.m).name)+(z.own==='y'?' (עם רכב)':z.own==='n'?' (בלי רכב)':'')).join(', ')}</p>`:''}).join('');
@@ -1529,7 +1533,7 @@ function rMeet(){
 }
 function rMine(){
   const m=me(),g=$('grid');$('wklabel').textContent=(week===wkOf(today())?'השבוע, ':week===wkOf(today())+7?'שבוע הבא, ':'')+dm(week)+' עד '+dm(week+6);
-  if(!g.firstChild)g.innerHTML='<span></span>'+SH.map(h=>`<span><b>${h[0]}</b><small>${+h[1].slice(0,2)}-${+h[2].slice(0,2)}</small></span>`).join('')+'<span class="soft">לא פנוי</span>'+DN.map((d,i)=>`<span class="dy"><b>${d}</b><small></small></span>`+SH.map((h,k)=>`<button data-a="tog" data-i="${i}" data-k="${k}">${h[0]}</button>`).join('')+`<button class="all" data-a="allday" data-i="${i}" aria-label="יום ${d}, לא פנוי כל היום">כל היום</button>`).join('');
+  if(!g.firstChild)g.innerHTML='<span></span>'+SH.map(h=>`<span><b>${h[0]}</b><small>${+h[1].slice(0,2)}-${+h[2].slice(0,2)}</small></span>`).join('')+'<span class="soft">לא פנוי</span>'+DN.map((d,i)=>`<span class="dy"><b>${d}</b> <small></small></span>`+SH.map((h,k)=>`<button data-a="tog" data-i="${i}" data-k="${k}">${h[0]}</button>`).join('')+`<button class="all" data-a="allday" data-i="${i}" aria-label="יום ${d}, לא פנוי כל היום">כל היום</button>`).join('');
   if(!m){$('mine').textContent='';return}
   const w=weekDoc(m.id,week),l=w?.shifts||[],old=l.filter(s=>!SH.some(h=>h[1]===s.s&&h[2]===s.e));
   g.querySelectorAll('.dy').forEach((e,i)=>{e.lastChild.textContent=dm(week+i);e.firstChild.className=week+i===today()?'now':''});
@@ -1546,7 +1550,7 @@ function openMeet(x,n,type){mType=x?.type||type||'other';const T=TY[mType]||TY.o
   $('mk').textContent=x?'':'ייפתחו לך: '+[T.g?G[0]:'',G[1],T.r?G[2]:'',T.l?G[3]:'','מי מגיע'].filter(Boolean).join(', ')+'.';$('m2w').hidden=!T.m;$('md').value=x?.date||ds(d);$('m2').value=x?.date2||(T.m?ds(trip?d+1:d):'');$('ma').value=x?.a||(day?'09:00':$('wa').value||'19:00');$('mb').value=x?.b||(day?'18:00':$('wb').value||'23:00');fillFree();$('mp').value=x?.place||'';$('mn').value=x?.note||'';$('mm').value=x?.min||4;$('d-meet').showModal()}
 const draft=()=>({date:$('md').value,date2:$('m2w').hidden?'':$('m2').value,a:$('ma').value||'09:00',b:$('mb').value||'18:00'});
 function fillFree(){const x=draft();if(!x.date){$('mfree').textContent='';return}const c=avail(x);$('mfree').textContent=`פנויים: ${c.free.map(m=>m.name).join(', ')||'אף אחד עדיין'}.`+(c.busy.length?` במשמרת: ${c.busy.map(m=>m.name).join(', ')}.`:'')+(c.unk.length?` לא עדכנו: ${c.unk.length}.`:'')}
-function openAdd(id,k){addTo=[id,k];$('ah').textContent={gear:'פריט ציוד',stops:'נקודה במסלול',lodge:'הצעת לינה'}[k];$('al').textContent={gear:'מה להביא?',stops:'שם המקום',lodge:'שם המקום'}[k];$('at').value=$('au').value=$('ac').value='';$('ap').checked=false;$('apw').hidden=k!=='gear';document.querySelectorAll('.alo').forEach(e=>e.hidden=k!=='lodge');$('d-add').showModal()}
+function openAdd(id,k){addTo=[id,k];$('ah').textContent={gear:'פריט ציוד',stops:'נקודה במסלול',lodge:'הצעת לינה'}[k];$('al').textContent={gear:'מה להביא?',stops:'שם המקום',lodge:'שם המקום'}[k];$('at').value=$('au').value=$('ac').value=$('an').value='';$('aq').value=1;document.querySelectorAll('.glo').forEach(e=>e.hidden=k!=='gear');$('ap').checked=false;$('apw').hidden=k!=='gear';document.querySelectorAll('.alo').forEach(e=>e.hidden=k!=='lodge');$('d-add').showModal()}
 function openMem(m){editMem=m?.id||null;photo=null;$('ph').textContent=m?'הפרופיל של '+m.name:'חבר חדש';$('pn').value=m?.name||'';$('pp').value=m?.partner||'';$('pfile').value='';$('pface').innerHTML=m?face(m):'';$('pphoto').hidden=!assets;$('punlink').hidden=!(m&&m.uid===uid);$('pdel').hidden=!m;$('d-mem').showModal()}
 const drawCands=()=>{$('cands').innerHTML=rs(carMeet,'yes').map(r=>`<button data-a="cand" data-v="${esc(r.m)}" aria-pressed="${cands.includes(r.m)}">${face(mem(r.m))}${esc(mem(r.m).name)}</button>`).join('')};
 const rnd=n=>{const lim=Math.floor(2**32/n)*n,a=new Uint32Array(1);do crypto.getRandomValues(a);while(a[0]>=lim);return a[0]%n};
@@ -1568,6 +1572,9 @@ const A={
   find:()=>{const x=draft(),L=x.date2>x.date?dn(x.date2)-dn(x.date):0;let b=null;for(let n=today()+1;n<today()+60;n++){const c=avail({...x,date:ds(n),date2:L?ds(n+L):''}).free.length;if(c&&(!b||c>b.c))b={n,c}}if(!b)return toast('אין עדיין מספיק משמרות מעודכנות.');$('md').value=ds(b.n);if(!$('m2w').hidden)$('m2').value=ds(b.n+L);fillFree()},
   add:(v,b)=>openAdd(v,b.dataset.k),
   take:(v,b)=>run(async()=>{const m=me(),{k,i}=b.dataset,x=S.meets.find(z=>z.id===v);if(m&&x)await db.doc('meets/'+v).update({[k]:{[i]:{w:{[m.id]:!x[k]?.[i]?.w?.[m.id]}}}})}),
+  qty:(v,b)=>run(async()=>{const m=me(),{i,k}=b.dataset,g=S.meets.find(z=>z.id===v)?.gear?.[i];if(m&&g)await db.doc('meets/'+v).update({gear:{[i]:{w:{[m.id]:Math.min(999,Math.max(0,cnt(g,m.id)+ +k))}}}})}),
+  item:(v,b)=>{const i=b.dataset.i,g=S.meets.find(z=>z.id===v)?.gear?.[i],m=me();if(!g)return;editItem=[v,i];$('it').value=g.t;$('iq').value=need(g);$('iql').textContent=g.p?'כמה לכל אחד?':'כמה צריך?';$('imw').hidden=!m||!!g.p;$('im').value=m&&!g.p?cnt(g,m.id):0;$('ino').value=g.n||'';$('d-item').showModal()},
+  delitem:(v,b)=>sure(b,()=>run(async()=>{const[id,i]=editItem;await db.doc('meets/'+id).update({gear:{[i]:{x:true}}});$('d-item').close()})),
   rem:(v,b)=>sure(b,()=>run(()=>db.doc('meets/'+v).update({[b.dataset.k]:{[b.dataset.i]:{x:true}}}))),
   leg:(v,b)=>{const g=b.dataset.k,r=myR(v),x=S.meets.find(z=>z.id===v);saveR(v,{leg:g,own:g?r.own||'':'',drive:g||TY[x?.type]?.s?!!r.drive:false,...(g==='go'?{rideb:''}:g==='back'?{ride:''}:{})})},
   own:(v,b)=>saveR(v,b.dataset.k==='y'?{own:'y',drive:true,ride:'',rideb:''}:{own:'n',drive:false}),
@@ -1591,7 +1598,8 @@ const A={
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b)A[b.dataset.a](b.dataset.v,b)});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.a==='plus')saveR(t.dataset.v,{plus:t.checked});if(t.dataset.a==='hascar')saveR(t.dataset.v,{car:t.checked});if(t.dataset.a==='seats')saveR(t.dataset.v,{seats:+t.value});if(t.id==='md'&&!$('m2w').hidden&&$('m2').value<t.value)$('m2').value=ds(dn(t.value)+(mType==='other'?0:1));if(['md','m2','ma','mb'].includes(t.id))fillFree();if(t.id==='wa'||t.id==='wb')render()});
 document.addEventListener('toggle',e=>{const k=e.target.dataset?.k;if(k&&e.target.isConnected)e.target.open?shut.delete(k):shut.add(k)},true);
-$('addf').addEventListener('submit',e=>{e.preventDefault();const[id,k]=addTo||[],t=$('at').value.trim(),u=$('au').value.trim();if(!t||!id)return;if(k==='lodge'&&u&&!u.startsWith('https://'))return toast('הקישור צריך להתחיל ב-https://');const o={t,o:Date.now(),w:{}};if(k==='gear')o.p=$('ap').checked;if(k==='lodge'){o.u=u;o.c=$('ac').value.trim()}run(async()=>{await db.doc('meets/'+id).update({[k]:{[uidn()]:o}});$('d-add').close()})});
+$('addf').addEventListener('submit',e=>{e.preventDefault();const[id,k]=addTo||[],t=$('at').value.trim(),u=$('au').value.trim();if(!t||!id)return;if(k==='lodge'&&u&&!u.startsWith('https://'))return toast('הקישור צריך להתחיל ב-https://');const o={t,o:Date.now(),w:{}};if(k==='gear'){o.p=$('ap').checked;o.q=Math.max(1,Math.floor(+$('aq').value)||1);o.n=$('an').value.trim()}if(k==='lodge'){o.u=u;o.c=$('ac').value.trim()}run(async()=>{await db.doc('meets/'+id).update({[k]:{[uidn()]:o}});$('d-add').close()})});
+$('itf').addEventListener('submit',e=>{e.preventDefault();const m=me(),[id,i]=editItem||[],t=$('it').value.trim(),n=v=>Math.floor(+$(v).value)||0;if(!t||!id)return;const o={t,q:Math.max(1,n('iq')),n:$('ino').value.trim()};if(m&&!$('imw').hidden)o.w={[m.id]:Math.max(0,n('im'))};run(async()=>{await db.doc('meets/'+id).update({gear:{[i]:o}});$('d-item').close()})});
 $('joinf').addEventListener('submit',e=>{e.preventDefault();const name=$('joinname').value.trim();if(name)run(async()=>{if(!ready('members')||me())return;fresh=true;await db.collection('members').add({name,uid,partner:'',photo:'',at:Date.now()});$('joinname').value=''})});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(week<wkOf(today()))week=wkOf(today());render()}});
 $('meetf').addEventListener('submit',e=>{e.preventDefault();const m=me(),T=TY[mType]||TY.other,d2=draft().date2,o={title:$('mt').value.trim(),type:mType,date:$('md').value,date2:d2>$('md').value?d2:'',a:$('ma').value,b:$('mb').value,place:$('mp').value.trim(),note:$('mn').value.trim(),min:Math.max(1,+$('mm').value||1)},id=editMeet;if(!o.title)return;if(d2&&d2<o.date)return toast('תאריך הסיום לפני תאריך ההתחלה.');run(async()=>{if(id)await db.doc('meets/'+id).update(o);else{if(!m)return;const r=await db.collection('meets').add({...o,by:m.id,drivers:[],draws:0,...(T.g?{gear:Object.fromEntries([...T.g.map(t=>[t,false]),...(T.p||[]).map(t=>[t,true])].map(([t,p],i)=>[uidn(),{t,p,o:i,w:{}}]))}:{})});await db.doc(`rsvps/${r.id}_${m.id}`).set({meet:r.id,m:m.id,st:'yes',plus:false,car:false})}$('d-meet').close();tab='meet';render()})});
@@ -1604,7 +1612,7 @@ const note=t=>{$('note').hidden=!t;$('note').firstChild.textContent=t||''};
 const FI=['joinname','wa','wb','mt','md','m2','ma','mb','mp','mn','mm','pn','pp','at','au','ac'];
 async function start(d){
   for(const[k,v]of Object.entries(d?.f||{}))if($(k))$(k).value=v;
-  if(d?.tab){tab=d.tab;week=Math.max(d.week||0,wkOf(today()));editMeet=d.em;editMem=d.ep;mType=d.mType||'other';addTo=d.addTo;$('m2w').hidden=!TY[mType]?.m;$('apw').hidden=addTo?.[1]!=='gear';document.querySelectorAll('.alo').forEach(e=>e.hidden=addTo?.[1]!=='lodge');if(d.dlg)$(d.dlg)?.showModal()}
+  if(d?.tab){tab=d.tab==='mine'?'free':d.tab;week=Math.max(d.week||0,wkOf(today()));editMeet=d.em;editMem=d.ep;mType=d.mType||'other';addTo=d.addTo;$('m2w').hidden=!TY[mType]?.m;$('apw').hidden=addTo?.[1]!=='gear';document.querySelectorAll('.alo').forEach(e=>e.hidden=addTo?.[1]!=='lodge');if(d.dlg)$(d.dlg)?.showModal()}
   timer=setTimeout(()=>note('הנתונים לא נטענים כרגע. בודק שוב ברקע.'),10000);
   const[D,U,As]=await Promise.all(['db','user','assets'].map(n=>window.claude?.use?window.claude.use(n).catch(()=>null):null));
   db=D;assets=As;if(!db){clearTimeout(timer);return note('לא הצלחתי להתחבר. פתחו שוב את הקישור.')}
