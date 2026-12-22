@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>אדוני המלחמות</title>
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-title" content="אדוני המלחמות"><meta name="theme-color" content="#1443b8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Secular+One&display=swap">
+<style>
+:root{color-scheme:dark;--sun:#a9d4ff;--sky:linear-gradient(200deg,#2a6bff,#1443b8 55%,#0c2461);--night:#05070c;--bg:#0a0d14;--ink:#eef4ff;--soft:#a3b5d1;--line:#283750;--pale:#141d2e;--hot:#4a95ff;--onhot:#04101f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,Arial,sans-serif;overflow-x:clip;padding-bottom:160px}
+h1,h2,h3{font-family:"Secular One",Rubik,Arial,sans-serif;font-weight:400;line-height:1.1;margin:0}h2{font-size:30px}h3{font-size:22px}p{margin:0}
+.w{max-width:860px;margin:auto;padding-inline:16px}[hidden]{display:none!important}
+button,.btn,input,select,textarea{font:inherit;color:inherit;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:8px 14px}
+button,.btn{cursor:pointer;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+input,select,textarea{width:100%}input[type=checkbox]{width:22px;min-height:22px;accent-color:var(--hot)}
+.go{background:var(--hot);color:var(--onhot);border-color:var(--hot)}[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}button:disabled{opacity:.5}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.soft{color:var(--soft);font-size:14px}label{display:block;font-weight:500}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--sky);color:#fff;padding-block:18px 52px;position:relative;overflow:hidden}header .w{position:relative;z-index:1}header>svg{position:absolute;inset:auto 0 -1px;width:100%;height:58px}#mebtn .f{--s:54px}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header h1{overflow-wrap:anywhere;font-size:clamp(30px,9vw,40px)}#mebtn{background:none;border:0;padding:0;color:inherit}
+.f{--s:44px;width:var(--s);height:var(--s);flex:none;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px #0006;background:var(--c,#999);color:#17130a;display:inline-grid;place-items:center;font:calc(var(--s)*.42)/1 "Secular One",Arial,sans-serif;position:relative;background-size:cover;background-position:center}
+.f.busy{filter:grayscale(1);opacity:.35}.f.unk{opacity:.55;border-style:dashed;border-color:var(--soft)}
+.f i{position:absolute;bottom:-5px;left:-7px;background:var(--hot);color:var(--onhot);font:700 12px/18px Rubik,Arial;padding:0 5px;border-radius:9px}
+#note{background:var(--pale);padding:12px 0}
+main{padding-block:22px}
+</style>
+<header><svg viewBox="0 0 400 58" preserveAspectRatio="none" aria-hidden="true"><path fill="#1746b8" d="M0 30C60 6 110 8 170 26S310 40 400 10V58H0z"/><path fill="#0d2a70" d="M0 44C70 40 120 20 200 30S330 52 400 30V58H0z"/><path style="fill:var(--bg)" d="M0 52C90 58 150 42 230 46S350 58 400 48V58H0z"/></svg><div class="w"><h1 id="appname">אדוני המלחמות</h1><button id="mebtn" data-a="editme" aria-label="הפרופיל שלי"></button></div></header>
+<style>.setup main,.setup #note,.setup nav,.setup #fab,.setup #mebtn,body:not(.setup) #setup{display:none!important}#setup{padding-block:22px;display:grid;gap:16px}#host{display:grid;gap:16px}#setup ol{margin:0;padding-inline-start:22px;display:grid;gap:8px}#setup pre{direction:ltr;text-align:left;background:var(--pale);padding:12px;border-radius:12px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}#setup a:not(.btn){color:var(--hot)}#setup bdi{font-weight:700}</style>
+<section id="setup" class="w"><h2>צריך את הקישור המלא</h2><p>כדי להיכנס, פתחו את הקישור הארוך שנשלח בקבוצה. הכתובת הקצרה לא מספיקה.</p><button id="imhost" style="justify-self:start">אני מקים את האתר</button>
+<div id="host" hidden>
+<h3>1. יוצרים מסד נתונים</h3><ol><li>נכנסים ל-<a href="https://console.firebase.google.com" target="_blank" rel="noopener">Firebase</a> עם חשבון Google ויוצרים פרויקט חדש. את Analytics אפשר לכבות.</li><li>בתפריט פותחים <bdi>Databases &amp; Storage</bdi>, בוחרים <bdi>Firestore</bdi> ולוחצים <bdi>Create database</bdi>.</li><li>אם שואלים, בוחרים <bdi>Standard</bdi> ו-<bdi>Production mode</bdi>. מיקום: תל אביב (<bdi>me-west1</bdi>) אם מופיע, אחרת אירופה.</li></ol>
+<h3>2. מדביקים כללים</h3><p>באותו מסך פותחים את <bdi>Rules</bdi>, מוחקים הכול, מדביקים את זה ולוחצים <bdi>Publish</bdi>.</p><pre id="rules"></pre><button id="cprules" style="justify-self:start">להעתיק את הכללים</button>
+<h3>3. מחברים</h3><p>בהגדרות הפרויקט (גלגל השיניים), תחת <bdi>Your apps</bdi>, לוחצים על הסמל <bdi>&lt;/&gt;</bdi>, נותנים שם ולוחצים <bdi>Register app</bdi>. מעתיקים את הקטע <bdi>firebaseConfig</bdi> ומדביקים כאן:</p><textarea id="cfg" rows="7" dir="ltr" aria-label="firebaseConfig"></textarea><button id="check" class="go" style="justify-self:start">לבדוק וליצור קישור</button><p id="cres" role="status"></p>
+<div id="done" hidden style="display:grid;gap:12px"><pre id="thelink"></pre><div class="row"><button id="cplink">להעתיק את הקישור</button><a id="golink" class="btn go">להיכנס לאפליקציה</a></div></div></div></section>
+<style>#done[hidden],#host[hidden]{display:none!important}</style>
+<div id="note" role="status"><p class="w">טוען את החבר'ה…</p></div>
+<main class="w">
+<style>
+#join .row button{padding:6px 12px}#join{display:grid;gap:16px}
+</style>
+<section id="join" hidden><h2>מי מדבר?</h2><p id="joinp"></p><div id="joinlist" class="row"></div>
+<form id="joinf" class="row"><input id="joinname" maxlength="24" placeholder="השם שלך" aria-label="השם שלך" style="flex:1 1 180px" required><button class="go">להצטרף</button></form></section>
+
+<style>
+.sn{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--pale);border-radius:16px;padding:12px 14px;margin-top:10px}.sn b{font:20px/1.2 "Secular One",Arial}.sn i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--t);border:2px solid #fff;margin-inline-end:8px}
+#best{background:var(--sky);color:#fff;border-radius:20px;padding:20px;margin-block:16px;display:grid;gap:12px}
+#best b{font:46px/1 "Secular One",Rubik,Arial}#best .go{background:var(--night);color:#fff;border-color:#fff;justify-self:start}
+.day{width:100%;display:grid;grid-template-columns:78px minmax(0,1fr) 54px;gap:10px;text-align:start;border:0;border-bottom:1.5px solid var(--line);border-radius:0;padding:12px 0;align-items:center}
+.day .f{--s:32px;border-width:2px}.day .row{gap:5px}.day strong{font:24px/1 "Secular One",Arial;text-align:end}.day small{display:block;color:var(--soft);font-size:14px}
+.times{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+</style>
+<section id="t-free" hidden><div id="cal"><h2 style="font-size:24px">המשמרות שלי</h2>
+<div class="wk"><button data-a="wk" data-v="-7">הקודם</button><b id="wklabel"></b><button data-a="wk" data-v="7">הבא</button></div>
+<p class="soft" style="margin-bottom:12px">לוחצים על משמרת לסימון או ביטול. מה שלא מסומן נחשב פנוי.</p><div id="grid"></div>
+<div id="mine" style="margin-top:14px"></div></div><div id="soonw"><h2 style="margin-top:28px">מפגשים קרובים</h2><div id="soon"></div></div><h2 style="margin-top:32px">מתי נפגשים?</h2>
+<div class="row" id="presets" style="margin-block:14px"></div>
+<details><summary class="soft" style="min-height:32px;cursor:pointer">שעות אחרות</summary><div class="times"><label>משעה<input type="time" id="wa" value="19:00"></label><label>עד שעה<input type="time" id="wb" value="23:00"></label></div></details>
+<div id="best"></div><p class="soft">צבעוני: פנוי. אפור: במשמרת. מקווקו: עוד לא עדכן. לחיצה על יום מציגה שעות.</p><div id="days"></div></section>
+
+<style>
+.meet{border:2px solid var(--t,var(--ink));border-radius:20px;overflow:hidden;margin-top:18px}.meet>div{padding:16px;display:grid;gap:14px}.meet .top{background:var(--t,var(--sun));color:#fff;gap:4px}
+.meet .mh{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;text-align:start;border:0;border-radius:0;padding:14px 16px;background:var(--t);color:#fff;font-weight:400}.mh b{font:24px/1.15 "Secular One",Arial;display:block}.mh svg,.mt svg{width:22px;flex:none}.meet .mt{background:none;border:0;color:inherit;padding:0;display:flex;justify-content:space-between;width:100%;text-align:start;font:28px/1.15 "Secular One",Arial}.mt svg{transform:rotate(180deg)}.ans{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ans button{padding:8px 4px}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px}.car{background:var(--pale);border-radius:14px;padding:12px;display:grid;gap:10px}.warn{color:var(--hot);font-weight:500}
+.sec{border-top:1.5px solid var(--line);padding-top:12px}.sec summary{font:20px/1.3 "Secular One",Arial;cursor:pointer;min-height:36px}.sec>div{display:grid;gap:2px;margin-top:6px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;border-bottom:1px solid var(--line);padding-block:6px}.it .f{--s:28px;border-width:2px;font-size:12px}.it button{padding:6px 10px;font-size:15px}.sug button{min-height:38px;padding:4px 12px;font-size:15px}.st{display:flex;align-items:center;gap:8px}.st button{width:44px;font-size:20px!important}.x{border:0!important;color:var(--soft)}.sec>div>.row{margin-top:10px}
+.empty{background:var(--pale);border-radius:20px;padding:28px 20px;margin-top:18px}
+</style>
+<section id="t-meet" hidden><h2>מפגשים וטיולים</h2><div id="meets"></div></section>
+
+<style>
+.wk{display:flex;justify-content:space-between;align-items:center;margin-block:14px}#grid{display:grid;grid-template-columns:56px repeat(4,minmax(0,1fr));gap:4px;align-items:center}#cal .wk{margin-block:8px}#cal .wk button,#mine button{min-height:38px;padding:4px 12px;font-size:15px}#grid span{text-align:center;line-height:1.2}#grid button{font-size:15px}#grid .all{background:none;border-color:var(--line);font-size:14px}#grid .all[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}#grid small{display:block;font-size:13px;color:var(--soft)}#grid .dy{text-align:start;font-size:14px;line-height:1.1}#grid .dy small{font-size:13px}#grid button{min-height:36px;padding:2px;border-radius:9px;background:var(--pale);border-color:transparent}#grid .now{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+#grid [aria-pressed=true]{font-weight:700}#grid [data-k="0"][aria-pressed=true]{background:var(--sun);color:#04101f}#grid [data-k="1"][aria-pressed=true]{background:#4a95ff;color:#04101f}#grid [data-k="2"][aria-pressed=true]{background:#1b3f96;color:#fff}
+.sh{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid var(--line);padding-block:8px;gap:8px}
+</style>
+
+
+<style>
+#com{background:var(--pale);border-radius:20px;padding:16px;margin-top:14px;display:grid;gap:10px}#my{background:var(--pale);border-radius:20px;padding:16px;margin-top:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}#my .f{--s:104px;border-width:5px}#my .row{margin-top:10px}#crew{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:16px}#crew button{flex-direction:column;padding:16px 8px;border-radius:20px}#crew .f{--s:92px;border-width:5px}
+</style>
+<section id="t-crew" hidden><div class="row" style="justify-content:space-between"><h2>החבר'ה</h2><button class="go" data-a="addm">להוסיף חבר</button></div><div id="com"><span class="soft">הקהילה הנוכחית</span><h3 id="comn"></h3><div class="row"><button data-a="newcom" class="go">קהילה חדשה</button><button data-a="rencom">לשנות שם</button></div><div id="coml" class="row"></div></div><a id="wainv" class="btn" style="margin-top:14px;width:100%" target="_blank" rel="noopener" href="https://wa.me/">להזמין חברים בוואטסאפ</a><p class="soft" style="margin-top:6px">כל מי שיש לו את הקישור יכול להיכנס ולשנות הכול, אז שולחים רק לחבורה.</p><div id="my"><span id="myface"></span><div><h3 id="myname"></h3><div class="row"><label id="myup" class="btn go"><span id="mylab"></span><input type="file" id="myfile" accept="image/*" hidden></label><button data-a="editme">לערוך פרטים</button></div></div></div><div id="crew"></div></section>
+</main>
+
+<style>
+nav{position:fixed;inset:auto 0 0 0;background:var(--bg);border-top:1.5px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}nav .w{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding-block:8px}nav button{border:0;padding:6px 2px;font-size:15px}
+dialog{border:0;border-radius:22px;background:var(--bg);color:var(--ink);width:min(480px,calc(100vw - 24px));max-height:88vh;overflow:auto;padding:20px}dialog::backdrop{background:#0009}dialog form,dialog>div{display:grid;gap:14px}
+#comrules[hidden],#comdone[hidden]{display:none!important}#toast{border:0;position:fixed;inset:auto 16px 88px;margin:auto;width:fit-content;max-width:90%;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px}
+#spin{display:grid;place-items:center;gap:10px;text-align:center}#spin .f{--s:150px;border-width:7px}#cands button{flex-direction:column;padding:8px}
+</style>
+<style>
+#fab{position:fixed;left:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));width:64px;height:64px;border-radius:50%;padding:0;box-shadow:0 4px 14px #0007}#fab svg{width:30px}
+#types{display:grid;grid-template-columns:1fr 1fr;gap:10px}#types button{flex-direction:column;align-items:flex-start;text-align:start;padding:14px;gap:2px;border-radius:16px;justify-content:start}#types b{font:20px/1.2 "Secular One",Arial}#types button{background:var(--t);color:#fff;border-color:transparent}#types small{color:inherit;font-weight:400;font-size:14px}
+</style><button id="fab" class="go" data-a="newmeet" aria-label="ליזום מפגש או טיול" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button>
+<nav id="nav" hidden><div class="w"><button data-a="tab" data-v="free">ראשי</button><button data-a="tab" data-v="meet">מפגשים</button><button data-a="tab" data-v="crew">החבר'ה</button></div></nav>
+
+<dialog id="d-day"><div id="daybox"></div></dialog>
+<dialog id="d-type"><div><h3>מה מתכננים?</h3><div id="types"></div><button data-a="close">ביטול</button></div></dialog>
+<dialog id="d-com"><div><form id="comf"><h3 id="comh">קהילה חדשה</h3><p id="comp" class="soft">קבוצה נפרדת לגמרי: אנשים, משמרות ומפגשים אחרים, עם קישור משלה.</p><label>שם הקהילה<input id="cname" maxlength="30" required></label><div class="row"><button class="go">לשמור</button><button type="button" data-a="close">לסגור</button></div></form><p id="comres" role="status"></p>
+<div id="comrules" hidden style="display:grid;gap:10px"><p>צריך לעדכן פעם אחת את הכללים ב-Firebase. רק מי שהקים את האתר יכול:</p><ol style="margin:0;padding-inline-start:22px"><li>מעתיקים את הכללים.</li><li>פותחים את <a id="rulesurl" style="color:var(--hot)" target="_blank" rel="noopener">מסך ה-Rules</a>, מוחקים הכול ומדביקים.</li><li>לוחצים Publish, מחכים דקה וחוזרים ללחוץ כאן על לשמור.</li></ol><button type="button" data-a="cprules2">להעתיק את הכללים</button></div>
+<div id="comdone" hidden style="display:grid;gap:10px"><a id="comwa" class="btn go" target="_blank" rel="noopener">לשלוח את הקישור בוואטסאפ</a><button type="button" data-a="gocom">להיכנס לקהילה</button></div>
+<form id="comj"><label>יש לך קישור לקהילה אחרת?<input id="cjoin" dir="ltr" placeholder="https://"></label><button style="justify-self:start">להצטרף</button></form></div></dialog>
+<dialog id="d-join"><div id="joinbox"></div></dialog>
+<dialog id="d-route"><form id="routef"><h3>לא הלוך ולא חזור</h3><label>מאיפה נוסעים לשם?<input id="rfrom" maxlength="60" required></label><label>לאן חוזרים?<input id="rto" maxlength="60" required></label><div class="row"><button class="go">לשמור</button><button type="button" data-a="close">ביטול</button></div></form></dialog>
+<dialog id="d-cal"><div id="calbox"></div></dialog>
+<dialog id="d-item"><form id="itf"><h3>עריכת פריט</h3><label>שם<input id="it" maxlength="100" required></label><div class="times"><label><span id="iql">כמה צריך?</span><input id="iq" type="number" min="1" max="999" inputmode="numeric" required></label><label id="imw">כמה אני מביא/ה?<input id="im" type="number" min="0" max="999" inputmode="numeric" required></label></div><label>הערות<textarea id="ino" rows="2" maxlength="200" placeholder="גודל, סוג, איפה קונים"></textarea></label><div class="row"><button class="go">לשמור</button><button type="button" data-a="close">ביטול</button><button type="button" data-a="delitem">למחוק</button></div></form></dialog>
+<dialog id="d-add"><form id="addf"><h3 id="ah"></h3><div id="asugw"><span class="soft">הצעות, לחיצה מוסיפה מיד:</span><div id="asug" class="row sug"></div></div><label><span id="al"></span><input id="at" maxlength="100" required></label><label class="glo">כמה צריך?<input id="aq" type="number" min="1" max="999" value="1" inputmode="numeric"></label><label class="glo">הערות (לא חובה)<input id="an" maxlength="200"></label><label id="apw" class="chk"><input id="ap" type="checkbox">כל אחד מביא לעצמו</label><div id="mapw" class="row"><button type="button" data-a="mapfind">לחפש בגוגל מפות</button><span class="soft" style="flex:1 1 200px">במפות לוחצים "שיתוף", מעתיקים את הקישור ומדביקים כאן.</span></div><label id="aul"><span id="aut">קישור (לא חובה)</span><input id="au" type="text" inputmode="url" maxlength="900" placeholder="https://" dir="ltr"></label><label id="akw" class="chk"><input id="ak" type="checkbox">זה מסלול שלם, לא נקודה</label><label class="alo">מחיר (לא חובה)<input id="ac" maxlength="40"></label><div class="row"><button class="go">להוסיף</button><button type="button" data-a="close">ביטול</button></div></form></dialog>
+<dialog id="d-meet"><form id="meetf"><h3 id="mh">מפגש חדש</h3>
+<label>מה עושים?<input id="mt" maxlength="60" required placeholder="על האש, פאב, סרט"></label>
+<p id="mk" class="soft"></p><div class="times"><label>תאריך<input id="md" type="date" required></label><label id="m2w">עד תאריך<input id="m2" type="date"></label></div>
+<div class="times"><label>משעה<input id="ma" type="time" required></label><label>עד שעה<input id="mb" type="time" required></label></div>
+<div class="row"><p id="mfree" class="soft" style="flex:1 1 200px"></p><button type="button" data-a="find">למצוא תאריך פנוי</button></div><label>איפה?<input id="mp" maxlength="100"></label><label>נקודה או מסלול מגוגל מפות (לא חובה)<input id="mr" type="text" inputmode="url" maxlength="900" dir="ltr" placeholder="להדביק קישור מהמפות"></label><label>הערות<textarea id="mn" maxlength="300" rows="2"></textarea></label>
+<div id="msugw"><b>הצעות לציוד</b><p class="soft">לחיצה מוסיפה לרשימה. אפשר גם בלי.</p><div id="msug" class="row sug"></div></div><label>יוצא לפועל מכמה חברים?<input id="mm" type="number" min="1" max="30" value="4" inputmode="numeric"></label>
+<div id="mdup" role="alert" hidden class="empty" style="margin:0;padding:14px"></div><div class="row"><button class="go">לשמור</button><button type="button" data-a="close">ביטול</button></div></form></dialog>
+<dialog id="d-mem"><form id="memf"><h3 id="ph">פרופיל</h3><div class="row"><span id="pface"></span><label id="pphoto" class="btn">לבחור תמונה<input type="file" id="pfile" accept="image/*" hidden></label></div>
+<label>שם<input id="pn" maxlength="24" required></label><label>שם בן/בת הזוג (לא חובה)<input id="pp" maxlength="24"></label>
+<div class="row"><button class="go">לשמור</button><button type="button" data-a="close">ביטול</button><button type="button" id="punlink" data-a="unlink">זה לא אני</button><button type="button" id="pdel" data-a="delm">למחוק</button></div></form></dialog>
+<dialog id="d-car"><div><h3>מי מוציא את הרכב?</h3><div id="carset" style="display:grid;gap:14px"><p class="soft">מסמנים מי משתתף בהגרלה.</p><div id="cands" class="row"></div><label>כמה רכבים צריך?<input id="cn" type="number" min="1" max="9" value="1" inputmode="numeric"></label><button class="go" data-a="draw">להגריל</button></div><div id="spin" hidden aria-live="polite"></div><button data-a="close">לסגור</button></div></dialog>
+<div id="toast" role="status" popover="manual" hidden></div>
+
+<!--ADAPTER-->
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const DN=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'],COL=['#8cc4ff','#5fd0e6','#b5c7ff','#7fe0d4','#c9d9ee','#6ba8ff','#9be3ff','#a7b8d8','#74c7c0','#d7e6ff'];
+const G=['ציוד','רכבים','מסלול','לינה'],TY={
+putzi:{c:'#1d5fe0',n:'פוצי',d:'כדורגל, נהגים',s:1,g:['כדור','סימון','בירות','צידנית']},
+bbq:{c:'#0f3f9c',n:'על האש',d:'אוכל, ציוד, רכב',g:['בשר','פחמים ומצת','מנגל ונפנף','סלטים וחומוס','פיתות','שתייה וקרח','כלים חד פעמיים','מלקחיים וסכין חיתוך','תבלינים ורטבים','כיסאות ושולחן','רמקול']},
+pub:{c:'#3b5580',n:'פאב או מסעדה',d:'מקום ורכב',g:['הזמנת מקום']},
+home:{c:'#4a5bd0',n:'ערב בבית',d:'מי מארח ומה מביאים',g:['שתייה וקרח','נשנושים','אוכל או משלוח','משחקים','קינוח','רמקול']},
+jeep:{c:'#0e6a99',n:"טיול ג'יפים",d:'ציוד, נהגים, מסלול, לינה',m:1,r:1,l:1,s:1,g:['בדיקת תחזית, שיטפונות ושטחי אש','רצועת חילוץ ושאקלים','קומפרסור ומד לחץ אוויר',"ערכת תיקון פנצ'רים","גלגל רזרבי וג'ק","ג'ריקן מים",'ערכת עזרה ראשונה','מפות אופליין','מכשירי קשר','אוהלים','גזייה וכלי בישול','צידנית ואוכל'],p:['שק שינה ומזרן','פנס ראש']},
+camp:{c:'#0b6f80',n:'קמפינג',d:'ציוד, נהגים, מסלול, לינה',m:1,r:1,l:1,s:1,g:['אוהלים','גזייה וכלי בישול','צידנית ואוכל','תאורה','ערכת עזרה ראשונה','מחצלת וכיסאות'],p:['שק שינה ומזרן','פנס ראש']},
+hike:{c:'#2a72b0',n:'טיול יום',d:'מסלול, ציוד, נהגים',r:1,s:1,g:['מפת מסלול','ערכת עזרה ראשונה','פק"ל קפה','אוכל לצהריים','מחצלת'],p:['נעלי הליכה']},
+vac:{c:'#1a5c78',n:'צימר או נופש',d:'לינה עם הצבעה, נהגים',m:1,r:1,l:1,s:1,g:['קניות ואוכל','שתייה וקרח','בשר ופחמים','קפה ותה','נשנושים','רמקול','משחקים'],p:['בגד ים ומגבת']},
+other:{c:'#3a4557',n:'משהו אחר',d:'נהגים ורשימה ריקה',m:1,s:1,g:[]}};
+const p2=n=>String(n).padStart(2,'0'),ds=n=>new Date(n*864e5).toISOString().slice(0,10),dn=s=>Math.round(Date.parse(s+'T00:00:00Z')/864e5);
+const today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5},now=()=>{const d=new Date();return today()*1440+d.getHours()*60+d.getMinutes()};
+const dow=n=>(n+4)%7,wkOf=n=>n-dow(n),dm=n=>{const [,m,d]=ds(n).split('-');return +d+'.'+ +m},mins=t=>{const [h,m]=String(t).split(':');return h*60+ +m};
+const span=(d,s,e)=>{const a=d*1440+mins(s);let b=d*1440+mins(e);if(b<=a)b+=1440;return[a,b]};
+const APP=SITE.link();
+let gname='אדוני המלחמות',newHash='';
+const inv=(n,l)=>'https://wa.me/?text='+encodeURIComponent(`הוזמנת לקהילה "${n}": מסמנים משמרות, רואים מי פנוי וסוגרים מפגשים וטיולים.\n\nנכנסים מהקישור, בוחרים שם ומעלים תמונה. בלי הרשמה:\n${l}\n\nלא להעביר למי שלא מהחבורה.`);
+const setName=n=>{gname=n||'אדוני המלחמות';$('appname').textContent=$('comn').textContent=document.title=gname;$('wainv').href=inv(gname,APP);$('coml').innerHTML=SITE.comms().filter(c=>!c.on).map(c=>`<button data-a="swcom" data-v="${esc(c.h)}">לעבור אל ${esc(c.n)}</button>`).join('')};
+SITE.onName=setName;setName(SITE.name);
+const SH=[['בוקר','07:00','15:00'],['ערב','15:00','23:00'],['לילה','23:00','07:00']],lab=s=>SH.find(h=>h[1]===s.s&&h[2]===s.e)?.[0]||`${esc(s.s)} עד ${esc(s.e)}`;
+const full=(l,n)=>SH.every(h=>l.some(s=>s.d===ds(n)&&s.s===h[1]&&s.e===h[2]));
+const norm=s=>String(s||'').toLowerCase().replace(/[\u0591-\u05C7]/g,'').replace(/[^\p{L}\p{N} ]/gu,'').replace(/[ךםןףץ]/g,c=>'כמנפצ'['ךםןףץ'.indexOf(c)]).replace(/\s+/g,' ').trim();
+const lev=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]};
+const alike=(x,y)=>{const a=norm(x),b=norm(y);if(!a||!b)return false;return a===b||(Math.min(a.length,b.length)>2&&(a.includes(b)||b.includes(a)))||lev(a,b)/Math.max(a.length,b.length)<=.25};
+const dupOf=(o,id)=>S.meets.find(z=>z.id!==id&&((z.date<=(o.date2||o.date)&&(z.date2||z.date)>=o.date&&alike(z.title,o.title))||(z.date===o.date&&Math.abs(mins(z.a)-mins(o.a))<=60)));
+const sugg=(type,gear)=>{const T=TY[type]||TY.other,h=items(gear).map(g=>norm(g.t));return[...T.g.map(t=>({t,p:false})),...(T.p||[]).map(t=>({t,p:true}))].filter(g=>!h.includes(norm(g.t)))};
+const sugItems=l=>Object.fromEntries(l.map((g,i)=>[uidn(),{t:g.t,p:g.p,q:1,n:'',o:Date.now()+i,w:{}}]));
+const mspan=x=>x.date2&&x.date2>x.date?[dn(x.date)*1440+mins(x.a),dn(x.date2)*1440+mins(x.b)]:span(dn(x.date),x.a,x.b);
+const when=x=>{const n=dn(x.date),k=x.date2&&x.date2>x.date?dn(x.date2):0;return k?`${DN[dow(n)]} ${dm(n)} עד ${DN[dow(k)]} ${dm(k)}`:`יום ${DN[dow(n)]}, ${dm(n)}`};
+const uidn=()=>Math.random().toString(36).slice(2,10),items=o=>Object.entries(o||{}).filter(([,v])=>v&&!v.x&&!(v.o<100&&v.q===undefined&&!v.n&&!Object.keys(v.w||{}).length)).map(([id,v])=>({...v,id})).sort((a,b)=>(a.o||0)-(b.o||0));
+const avail=x=>{const w=mspan(x),c={free:[],busy:[],unk:[]};for(const m of S.members){let k=1;for(let n=wkOf(dn(x.date));n<=dn(x.date2||x.date);n+=7)if(!weekDoc(m.id,n))k=0;c[hits(m.id,w).length?'busy':k?'free':'unk'].push(m)}return c};
+const S={members:[],weeks:[],meets:[],rsvps:[]},live={};
+let db,assets,uid=null,canW=true,tab='free',week=wkOf(today()),fresh=false,editMeet=null,mType='other',addTo=null,editItem=null,routeId=null,joinId=null,wantDay=0,editMem=null,photo=null,carMeet=null,cands=[],q=Promise.resolve(),timer,tt;
+const PRE=[['ערב','19:00','23:00'],['צהריים','12:00','17:00'],['בוקר','08:00','12:00'],['כל היום','09:00','23:00']];
+
+const me=()=>uid&&S.members.find(m=>m.uid===uid),mem=id=>S.members.find(m=>m.id===id);
+const face=(m,c='',x='')=>{const i=S.members.indexOf(m),u=SITE.photos[m.photo],ph=u?`background-image:url('${u}')`:'';return `<span class="f ${c}" style="--c:${COL[Math.max(i,0)%10]};${ph}" role="img" aria-label="${esc(m.name)}" title="${esc(m.name)}">${ph?'':esc([...(m.name||'?')][0])}${x}</span>`};
+const weekDoc=(m,w)=>S.weeks.find(x=>x.m===m&&x.week===ds(w));
+const hits=(m,[a,b])=>S.weeks.filter(x=>x.m===m).flatMap(x=>x.shifts||[]).filter(s=>{const [c,d]=span(dn(s.d),s.s,s.e);return c<b&&d>a});
+const stat=(m,n,w)=>hits(m.id,w).length?'busy':weekDoc(m.id,wkOf(n))?'free':'unk';
+const toast=t=>{const e=$('toast');e.textContent=t;e.hidden=false;try{e.hidePopover();e.showPopover()}catch{}clearTimeout(tt);tt=setTimeout(()=>{try{e.hidePopover()}catch{}e.hidden=true},3500)};
+const run=fn=>q=q.then(async()=>{if(!canW)return toast('יש לך צפייה בלבד. צריך הזמנה עם הרשאת עריכה.');try{return await fn()}catch(e){toast(e?.code==='invalid_argument'?'אין לך הרשאה לשמור. צריך הזמנה עם הרשאת עריכה.':'השמירה נכשלה, נסו שוב.')}});
+const ready=k=>live[k]||(toast('עוד רגע, הנתונים נטענים.'),false);
+
+function render(){
+  if(!live.any)return;
+  const m=me();$('mebtn').innerHTML=m?face(m,'',m.photo?'':'<i>+</i>'):'';if(m&&fresh){fresh=false;if(!m.photo&&assets){openMem(m);$('ph').textContent='ברוכים הבאים! נשאר לבחור תמונה'}}
+  $('join').hidden=!!m||!uid;$('nav').hidden=!m&&!!uid;$('fab').hidden=!m||!canW;
+  for(const t of['free','meet','crew'])$('t-'+t).hidden=(!m&&!!uid)||tab!==t;
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===tab));
+  if(!m&&uid){const fr=S.members;$('joinp').textContent=fr.length?'בחרו את עצמכם מהרשימה, או הוסיפו שם חדש.':'הוסיפו את השם שלכם ומתחילים.';$('joinlist').innerHTML=fr.map(x=>`<button data-a="claim" data-v="${esc(x.id)}">${face(x)} ${esc(x.name)}</button>`).join('');return}
+  ({free:()=>{rMine();rSoon();rFree()},meet:rMeet,crew:rCrew})[tab]();if($('d-join').open)drawJoin();if($('d-add').open)drawASug();askCal();
+}
+function rFree(){
+  const a=$('wa').value||'19:00',b=$('wb').value||'23:00',t=today();
+  $('presets').innerHTML=PRE.map((p,i)=>`<button data-a="pre" data-v="${i}" aria-pressed="${p[1]===a&&p[2]===b}">${p[0]}</button>`).join('');
+  const L=Array.from({length:14},(_,i)=>{const n=t+i,w=span(n,a,b),st=S.members.map(m=>[m,stat(m,n,w)]);return{n,st,past:w[1]<=now(),c:st.filter(x=>x[1]==='free').length}});
+  const best=L.filter(d=>!d.past).reduce((x,d)=>!x||d.c>x.c?d:x,null),N=S.members.length;
+  $('best').innerHTML=best&&best.c?`<span>הכי הרבה פנויים</span><b>יום ${DN[dow(best.n)]}, ${dm(best.n)}</b><span>${best.c} מתוך ${N} פנויים, ${esc(a)} עד ${esc(b)}</span><div class="row">${best.st.filter(x=>x[1]==='free').map(x=>face(x[0])).join('')}</div><button class="go" data-a="newmeet" data-v="${best.n}">ליזום מפגש ביום הזה</button>`:`<b style="font-size:32px">עוד אין משמרות</b><span>ברגע שמישהו יעדכן את השבוע שלו, המועד הטוב ביותר יופיע כאן.</span>`;
+  $('days').innerHTML=L.map(d=>`<button class="day" data-a="day" data-v="${d.n}"><span>${d.n===t?'היום':DN[dow(d.n)]}<small>${dm(d.n)}</small></span><span class="row">${d.st.map(x=>face(x[0],x[1])).join('')}</span><strong>${d.c}/${N}</strong></button>`).join('');
+}
+function dayBox(n){
+  const w=span(n,$('wa').value||'19:00',$('wb').value||'23:00');
+  $('daybox').innerHTML=`<h3>יום ${DN[dow(n)]}, ${dm(n)}</h3>`+S.members.map(m=>{const s=stat(m,n,w),h=hits(m.id,[n*1440,n*1440+1440]);return `<div class="row">${face(m,s)}<span><b>${esc(m.name)}</b><br><span class="soft">${full(h,n)?'לא פנוי/ה כל היום':h.length?'משמרת '+h.map(x=>(dn(x.d)<n?'(מאתמול) ':'')+lab(x)).join(', '):s==='unk'?'עוד לא עדכן/ה':'אין משמרות'}</span></span></div>`}).join('')+`<div class="row"><button class="go" data-a="newmeet" data-v="${n}">ליזום מפגש</button><button data-a="close">לסגור</button></div>`;
+}
+const rs=(id,st)=>S.rsvps.filter(r=>r.meet===id&&r.st===st&&mem(r.m)),faces=l=>l.map(r=>face(mem(r.m),'',r.plus&&r.st!=='no'?'<i>+1</i>':'')).join('');
+const shut=new Set(),sec=(x,k,t,h)=>`<details class="sec" data-k="${esc(x.id+k)}" ${shut.has(x.id+k)?'':'open'}><summary>${t}</summary><div>${h}</div></details>`;
+const btn=(x,a,k,i,t,on)=>`<button data-a="${a}" data-v="${esc(x.id)}" data-k="${k}" data-i="${esc(i)}" ${on===undefined?'':`aria-pressed="${!!on}"`}>${t}</button>`,rmv=(x,k,i,t)=>`<button class="x" data-a="rem" data-v="${esc(x.id)}" data-k="${k}" data-i="${esc(i)}" aria-label="להסיר ${esc(t)}">✕</button>`,who=g=>S.members.filter(m=>g.w?.[m.id]);
+const cnt=(g,id)=>+g.w?.[id]||0,have=g=>who(g).reduce((a,z)=>a+cnt(g,z.id),0),need=g=>Math.max(1,+g.q||1),pen=(x,g)=>`<button class="x" data-a="item" data-v="${esc(x.id)}" data-i="${esc(g.id)}" aria-label="לערוך ${esc(g.t)}"><svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></button>`;
+function gear(x,m){const l=items(x.gear),sh=l.filter(g=>!g.p),pr=l.filter(g=>g.p),nt=g=>g.n?`<br><span class="soft">${esc(g.n)}</span>`:'',
+  ls=g=>{const h=have(g),n=need(g),c=m?cnt(g,m.id):0;return `<div class="it"><span><b style="font-weight:500">${esc(g.t)}</b>${n>1||h>1?` <span class="${h<n?'warn':'soft'}" style="font-size:14px">${h} מתוך ${n}</span>`:''}${nt(g)}${h?`<br>${who(g).map(z=>face(z)+` <span class="soft">${esc(z.name)}${cnt(g,z.id)>1?' ×'+cnt(g,z.id):''}</span>`).join(' ')}`:''}</span>${!m?'<span></span>':c&&(n>1||c>1)?`<span class="st">${btn(x,'qty','-1',g.id,'−').replace('<button','<button aria-label="להביא אחד פחות"')}<b>${c}</b>${btn(x,'qty','1',g.id,'+').replace('<button','<button aria-label="להביא עוד אחד"')}</span>`:btn(x,'take','gear',g.id,'עליי',c)}${pen(x,g)}</div>`},
+  lp=g=>`<div class="it"><span>${esc(g.t)}${need(g)>1?' ×'+need(g):''} <span class="soft">ארזו: ${who(g).length}</span>${nt(g)}</span>${m?btn(x,'take','gear',g.id,'ארזתי',g.w?.[m.id]):'<span></span>'}${pen(x,g)}</div>`;
+  return sec(x,'gear',`רשימת ציוד: ${sh.filter(g=>have(g)>=need(g)).length} מתוך ${sh.length} שובצו`,sh.map(ls).join('')+(pr.length?`<b style="margin-top:12px">כל אחד לעצמו</b>`+pr.map(lp).join(''):'')+`<div class="row">${btn(x,'add','gear','','להוסיף פריט')}</div>`)}
+const LG=[['go','הלוך','ride'],['back','חזור','rideb']],inLeg=(z,g)=>!z.leg||z.leg===g,rideOf=(z,f)=>f==='rideb'?z.rideb??z.ride:z.ride;
+function legs(x,m,r){return `<div style="display:grid;gap:8px"><b>איך נוסעים?</b><div class="ans" style="grid-template-columns:1fr 1fr">${[['','הלוך ושוב'],['go','רק בהלוך'],['back','רק בחזור'],['none','לא הלוך ולא חזור']].map(([k,t])=>btn(x,'leg',k,'',t,(r.leg||'')===k)).join('')}</div>${r.leg==='none'?`<p class="soft">נוסעים מ${esc(r.from)}, חוזרים ל${esc(r.to)}. לחיצה נוספת על הכפתור משנה.</p>`:r.leg?`<b>נוסעים איתכם רק ב${r.leg==='go'?'הלוך':'חזור'}. עם רכב?</b><div class="ans" style="grid-template-columns:1fr 1fr">${btn(x,'own','y','','עם רכב',r.own==='y')}${btn(x,'own','n','','בלי רכב',r.own==='n')}</div>`:''}</div>`}
+const oneway=y=>LG.map(([g,t])=>{const l=y.filter(z=>z.leg===g);return l.length?`<p class="soft">רק ב${t}: ${l.map(z=>esc(mem(z.m).name)+(z.own==='y'?' (עם רכב)':z.own==='n'?' (בלי רכב)':'')).join(', ')}</p>`:''}).join('')+(l=>l.length?`<p class="soft">מגיעים עצמאית: ${l.map(z=>`${esc(mem(z.m).name)} (מ${esc(z.from)}, חוזר/ת ל${esc(z.to)})`).join(', ')}</p>`:'')(y.filter(z=>z.leg==='none'));
+const rides=z=>z.leg!=='none',seatsLeft=(y,dr,d,g,f)=>(d.seats??4)-(d.plus?1:0)-y.filter(z=>!dr.includes(z)&&inLeg(z,g)&&rideOf(z,f)===d.m).reduce((a,z)=>a+1+(z.plus?1:0),0);
+function cars(x,y,dr,m,r){
+  const w=z=>1+(z.plus?1:0),sum=l=>l.reduce((a,z)=>a+w(z),0),yes=r?.st==='yes'&&rides(r),im=dr.some(d=>d.m===m?.id),
+  T=LG.map(([g,t,f])=>{const n=y.filter(z=>inLeg(z,g));return[t,sum(n.filter(z=>dr.includes(z)||dr.some(d=>d.m===rideOf(z,f)&&inLeg(d,g)))),sum(n)]}),same=T[0][1]===T[1][1]&&T[0][2]===T[1][2];
+  return sec(x,'cars','רכבים: '+(same?`${T[0][1]} מתוך ${T[0][2]} משובצים`:T.map(t=>`${t[0]} ${t[1]}/${t[2]}`).join(', ')),dr.map(d=>{
+    const L=LG.filter(([g])=>inLeg(d,g)).map(([g,t,f])=>({g,t,f,n:seatsLeft(y,dr,d,g,f),p:y.filter(z=>!dr.includes(z)&&inLeg(z,g)&&rideOf(z,f)===d.m).map(z=>esc(mem(z.m).name)+(z.plus?' +1':'')).join(', ')})),
+    line=l=>`${l.n<0?`צפוף: ${-l.n} יותר מדי`:l.n+' מקומות פנויים'}${l.p?'. נוסעים: '+l.p:''}`,eq=L.length===2&&L[0].n===L[1].n&&L[0].p===L[1].p,
+    mine=yes&&!im?L.filter(l=>inLeg(r,l.g)):[],on=mine.filter(l=>rideOf(r,l.f)===d.m),can=mine.filter(l=>l.n>=w(r)),
+    b=on.length?btn(x,'ride','off',d.m,'ברכב הזה',true):can.length?btn(x,'ride','on',d.m,can.length===2||r.leg?'לעלות':'לעלות ב'+can[0].t,false):'<span></span>';
+    return `<div class="it"><span>${face(mem(d.m))} <b>${esc(mem(d.m).name)}</b> נוהג/ת${d.leg?' רק ב'+L[0].t:''}<br><span class="soft">${eq||L.length===1?line(L[0]):L.map(l=>l.t+': '+line(l)).join('<br>')}</span></span>${b}<span></span></div>`}).join('')+
+  (yes?`<div class="row">${btn(x,'drive','','','אני נוהג/ת',r.drive)}${r.drive?`<label class="row">מקומות לנוסעים <select data-a="seats" data-v="${esc(x.id)}" style="width:auto">${[1,2,3,4,5,6,7,8].map(k=>`<option ${k===(r.seats??4)?'selected':''}>${k}</option>`).join('')}</select></label>`:''}</div>`:'<p class="soft">מי שמסמן "אני בפנים" יכול לנהוג או לתפוס מקום ברכב.</p>'))}
+const drvs=(x,y)=>(TY[x.type]||{}).s||y.some(z=>rides(z)&&(z.drive||z.leg))?y.filter(z=>rides(z)&&(z.drive||(x.drivers||[]).includes(z.m))):[];
+function stops(x){const l=items(x.stops),e=encodeURIComponent,p=l.filter(g=>g.k!=='r'),S1=p.map(spot),u=p.length>1?`https://www.google.com/maps/dir/?api=1&origin=${e(S1[0])}&destination=${e(S1.at(-1))}${p.length>2?'&waypoints='+e(S1.slice(1,-1).join('|')):''}`:'';let n=0;
+  const lk=g=>g.u&&gm(g.u)?g.u:`https://www.google.com/maps/search/?api=1&query=${e(g.t)}`;
+  return sec(x,'stops',`מפה ומסלול: ${l.length}`,l.map(g=>`<div class="it"><span>${g.k==='r'?'<b>מסלול:</b>':++n+'.'} ${esc(g.t)}</span><a class="btn" style="padding:4px 10px;font-size:15px" target="_blank" rel="noopener" href="${esc(lk(g))}">במפות</a>${rmv(x,'stops',g.id,g.t)}</div>`).join('')+`<div class="row">${btn(x,'add','stops','','להוסיף נקודה או מסלול')}${u?`<a class="btn" target="_blank" rel="noopener" href="${esc(u)}">לנווט בין כל הנקודות</a>`:''}</div>`)}
+function lodge(x,m){const l=items(x.lodge),t=Math.max(0,...l.map(g=>who(g).length));return sec(x,'lodge',`לינה: ${l.length} הצעות`,l.map(g=>`<div class="it"><span><b>${esc(g.t)}</b>${g.c?', '+esc(g.c):''}${/^https:\/\//.test(g.u||'')?` <a style="color:var(--hot)" target="_blank" rel="noopener" href="${esc(g.u)}">לקישור</a>`:''}<br><span class="soft">${who(g).length} קולות${t&&who(g).length===t?', מוביל':''}</span></span>${m?btn(x,'take','lodge',g.id,'בעד',g.w?.[m.id]):'<span></span>'}${rmv(x,'lodge',g.id,g.t)}</div>`).join('')+`<div class="row">${btn(x,'add','lodge','','להציע מקום')}</div>`)}
+const nx=v=>{const d=ds(Math.floor(v/1440)).replaceAll('-',''),t=v%1440;return d+'T'+p2(Math.floor(t/60))+p2(t%60)+'00'};
+const sig=x=>[x.date,x.date2||'',x.a,x.b].join('|'),isOn=(x,y)=>y.length>=(x.min||1)&&mspan(x)[1]>now();
+const gcal=x=>{const[a,b]=mspan(x);return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(x.title)+`&dates=${nx(a)}/${nx(b)}&ctz=Asia/Jerusalem&location=`+encodeURIComponent(x.place||'')+'&details='+encodeURIComponent(x.note||'')};
+const calBtn=(x,y,r)=>r?.st==='yes'&&isOn(x,y)?`<div class="row"><a class="btn ${r.cal===sig(x)?'':'go'}" data-a="cal" data-v="${esc(x.id)}" target="_blank" rel="noopener" href="${esc(gcal(x))}">${r.cal===sig(x)?'נוסף ליומן. להוסיף שוב':r.cal?'השעה השתנתה, להוסיף מחדש ליומן':'להוסיף ליומן גוגל'}</a></div>`:'';
+const box=(x,ty,m,r)=>`<div class="ans">${[['yes','אני בפנים'],['maybe','אולי'],['no','לא הפעם']].map(([k,t])=>`<button data-a="rsvp" data-v="${esc(x.id)}" data-k="${k}" aria-pressed="${r?.st===k}">${t}</button>`).join('')}</div>
+  ${r&&r.st!=='no'?`<div><label class="chk"><input type="checkbox" data-a="plus" data-v="${esc(x.id)}" ${r.plus?'checked':''}>${m.partner?'גם '+esc(m.partner)+' בא/ה':'מגיעים עם בן/בת זוג'}</label><label class="chk" ${ty.s||r.leg?'hidden':''}><input type="checkbox" data-a="hascar" data-v="${esc(x.id)}" ${r.car?'checked':''}>יש לי רכב, אפשר להכניס להגרלה</label></div>${legs(x,m,r)}`:''}`;
+function drawJoin(){const x=S.meets.find(z=>z.id===joinId),m=me();if(!x||!m){$('d-join').close();return}const y=rs(x.id,'yes'),r=S.rsvps.find(r=>r.meet===x.id&&r.m===m.id),ty=TY[x.type]||{},dr=drvs(x,y),c=r?.st!=='no'&&hits(m.id,mspan(x))[0];
+  $('joinbox').innerHTML=`<div><h3>${esc(x.title)}</h3><span class="soft">${when(x)}, ${esc(x.a)}${x.place?', '+esc(x.place):''}</span></div>${c?`<p class="warn">יש לך משמרת ביום ${DN[dow(dn(c.d))]}, ${lab(c)}.</p>`:''}<b>מגיעים?</b>${box(x,ty,m,r)}${r?.st==='yes'&&(ty.s||dr.length)&&rides(r)?cars(x,y,dr,m,r):''}${calBtn(x,y,r)}<div class="row"><button class="go" data-a="close">סיימתי</button><button data-a="full">לכל הפרטים</button></div>`}
+function rSoon(){const m=me(),l=S.meets.filter(x=>mspan(x)[1]>now()).sort((a,b)=>mspan(a)[0]-mspan(b)[0]);$('soon').innerHTML=l.slice(0,5).map(x=>{const y=rs(x.id,'yes'),r=m&&S.rsvps.find(r=>r.meet===x.id&&r.m===m.id),k=(x.min||1)-y.length;return `<div class="sn" style="--t:${(TY[x.type]||TY.other).c}"><span><i></i><b>${esc(x.title)}</b><br><span class="soft">${when(x)}, ${esc(x.a)}<br>${y.length} חברים מגיעים, ${k>0?'חסרים עוד '+k:'יוצא לפועל'}</span></span><button data-a="join" data-v="${esc(x.id)}" class="${r?'':'go'}">${r?{yes:'אני בפנים',maybe:'אולי',no:'לא הפעם'}[r.st]:'שיבוץ'}</button></div>`}).join('')+(l.length>5?`<button data-a="tab" data-v="meet" style="margin-top:10px">לכל המפגשים (${l.length})</button>`:'')||'<p class="soft" style="margin-top:8px">אין מפגש באופק. לחיצה על הפלוס פותחת אחד.</p>'}
+const asked=new Set(),seen=k=>{try{return localStorage.getItem('cal.'+k)}catch{return null}};
+function askCal(){const m=me();if(!m||document.querySelector('dialog[open]'))return;for(const r of S.rsvps){if(r.m!==m.id||r.st!=='yes')continue;const x=S.meets.find(z=>z.id===r.meet);if(!x||!isOn(x,rs(x.id,'yes'))||r.cal===sig(x)||asked.has(x.id+sig(x))||seen(x.id)===sig(x))continue;asked.add(x.id+sig(x));try{localStorage.setItem('cal.'+x.id,sig(x))}catch{}
+  $('calbox').innerHTML=`<h3>${esc(x.title)} יוצא לפועל!</h3><p>${when(x)}, ${esc(x.a)}. ${rs(x.id,'yes').length} חברים בפנים. להכניס ליומן?</p>${calBtn(x,rs(x.id,'yes'),r)}<button data-a="close">לא עכשיו</button>`;return $('d-cal').showModal()}}
+const openM=new Set(),chev='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>';
+const showM=id=>{openM.add(id);tab='meet';render();document.querySelector(`.meet[data-m="${CSS.escape(id)}"]`)?.scrollIntoView({block:'start'})};
+function mini(x){const y=rs(x.id,'yes'),m=me(),r=m&&S.rsvps.find(r=>r.meet===x.id&&r.m===m.id),k=(x.min||1)-y.length;return `<article class="meet" data-m="${esc(x.id)}" style="--t:${(TY[x.type]||TY.other).c}"><button class="mh" data-a="openm" data-v="${esc(x.id)}" aria-expanded="false"><span>${when(x)} · ${esc(x.a)}<b>${esc(x.title)}</b>${y.length} חברים מגיעים, ${k>0?'חסרים עוד '+k:'יוצא לפועל'}<br>${r?{yes:'אני בפנים',maybe:'סימנתי אולי',no:'סימנתי לא הפעם'}[r.st]:'עוד לא עניתי'}</span>${chev}</button></article>`}
+function card(x){if(!openM.has(x.id))return mini(x);
+  const y=rs(x.id,'yes'),mb=rs(x.id,'maybe'),no=rs(x.id,'no'),m=me(),r=m&&S.rsvps.find(r=>r.meet===x.id&&r.m===m.id),pl=y.filter(r=>r.plus),
+  none=S.members.filter(z=>!S.rsvps.some(r=>r.meet===x.id&&r.m===z.id)),ty=TY[x.type]||{},sg=ty.s||y.some(z=>rides(z)&&(z.drive||z.leg)),dr=drvs(x,y),drv=(x.drivers||[]).map(mem).filter(Boolean),gone=drv.filter(d=>!y.some(r=>r.m===d.id)),miss=(x.min||1)-y.length,
+  clash=m&&r?.st!=='no'&&hits(m.id,mspan(x))[0],
+  msg=`${x.title}\n${when(x)}, ${x.a}${x.place?'\nאיפה: '+x.place:''}\nבפנים: ${y.map(r=>mem(r.m).name+(r.plus?' +1':'')).join(', ')||'עוד אף אחד'}${dr.length||drv.length?'\nנוהגים: '+(sg?dr.map(r=>mem(r.m).name+(r.leg==='go'?' (רק הלוך)':r.leg==='back'?' (רק חזור)':'')):drv.map(d=>d.name)).join(', '):''}\nמי בא? מסמנים באפליקציה:\n${APP}`;
+  return `<article class="meet" data-m="${esc(x.id)}" style="--t:${ty.c||TY.other.c}"><div class="top"><span>${ty.n&&ty.n!==x.title?esc(ty.n)+' · ':''}${when(x)} · ${esc(x.a)} עד ${esc(x.b)}</span><button class="mt" data-a="openm" data-v="${esc(x.id)}" aria-expanded="true"><span>${esc(x.title)}</span>${chev}</button>${x.place?`<a style="color:inherit" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.place)}">${esc(x.place)}</a>`:''}<button data-a="editmeet" data-v="${esc(x.id)}" style="justify-self:start;margin-top:8px;background:var(--night);color:#fff;border-color:#fff">לערוך את האירוע</button></div><div>
+  ${x.note?`<p>${esc(x.note)}</p>`:''}<p><b>${y.length+pl.length} מגיעים</b>${pl.length?`, מתוכם ${pl.length} בני/בנות זוג`:''}. ${miss>0?`חסרים עוד ${miss} חברים כדי שיצא לפועל.`:'יוצא לפועל!'}</p>
+  ${y.length?`<div class="row">${faces(y)}</div>`:''}${pl.length?`<p class="soft">מגיעים בזוג: ${pl.map(r=>{const z=mem(r.m);return esc(z.name)+(z.partner?' + '+esc(z.partner):' +1')}).join(', ')}</p>`:''}
+  ${oneway(y)}${mb.length?`<div class="row"><span class="soft">אולי</span>${faces(mb)}</div>`:''}${no.length?`<p class="soft">לא הפעם: ${no.map(r=>esc(mem(r.m).name)).join(', ')}</p>`:''}${none.length?`<p class="soft">עוד לא ענו: ${none.map(z=>esc(z.name)).join(', ')}</p>`:''}
+  ${clash?`<p class="warn">שימו לב: יש לך משמרת ביום ${DN[dow(dn(clash.d))]}, ${lab(clash)}.</p>`:''}
+  ${m?box(x,ty,m,r):''}
+  ${sg?cars(x,y,dr,m,r):''}${gear(x,m)}${stops(x)}${ty.l?lodge(x,m):''}
+  ${calBtn(x,y,r)}<div class="car" ${ty.s&&dr.length&&!drv.length?'hidden':''}>${ty.s&&!dr.length?'<span class="soft">אף אחד לא התנדב לנהוג? ההגרלה תחליט.</span>':''}${drv.length?`<b>${drv.length>1?'מוציאים':'מוציא/ה'} את הרכב</b><div class="row">${drv.map(d=>face(d)+`<span>${esc(d.name)}</span>`).join('')}</div>${x.draws>1?`<span class="soft">הוגרל ${+x.draws} פעמים</span>`:''}${gone.length?`<span class="warn">${gone.map(d=>esc(d.name)).join(', ')} כבר לא ברשימת המגיעים. כדאי להגריל שוב.</span>`:''}`:''}<button data-a="car" data-v="${esc(x.id)}" ${y.length?'':'disabled'}>${drv.length?'להגריל שוב':'הגרלת רכב'}</button>${drv.length||x.draws?`<button data-a="undraw" data-v="${esc(x.id)}">לבטל את ההגרלה</button>`:''}</div>
+  <div class="row"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">לשתף בוואטסאפ</a><button data-a="delmeet" data-v="${esc(x.id)}">למחוק</button></div></div></article>`;
+}
+function rMeet(){
+  const e=mspan,s=[...S.meets].sort((x,y)=>e(x)[0]-e(y)[0]),up=s.filter(x=>e(x)[1]>now()),old=s.filter(x=>e(x)[1]<=now()).reverse(),op=$('meets').querySelector('details.old')?.open;
+  $('meets').innerHTML=(up.map(card).join('')||`<div class="empty"><h3>אין מפגש באופק</h3><p style="margin-top:8px">לחיצה על הפלוס למטה פותחת מפגש או טיול חדש.</p></div>`)+(old.length?`<details class="old" ${op?'open':''} style="margin-top:20px"><summary>מפגשים שהיו (${old.length})</summary>${old.map(x=>`<p class="sh"><span>${esc(x.title)}, ${dm(dn(x.date))}</span><span class="row">${faces(rs(x.id,'yes'))}</span></p>`).join('')}</details>`:'');
+}
+function rMine(){
+  const m=me(),g=$('grid');$('wklabel').textContent=(week===wkOf(today())?'השבוע, ':week===wkOf(today())+7?'שבוע הבא, ':'')+dm(week)+' עד '+dm(week+6);
+  if(!g.firstChild)g.innerHTML='<span></span>'+SH.map(h=>`<span><b>${h[0]}</b><small>${+h[1].slice(0,2)}-${+h[2].slice(0,2)}</small></span>`).join('')+'<span class="soft">לא פנוי</span>'+DN.map((d,i)=>`<span class="dy"><b>${d}</b> <small></small></span>`+SH.map((h,k)=>`<button data-a="tog" data-i="${i}" data-k="${k}">${h[0]}</button>`).join('')+`<button class="all" data-a="allday" data-i="${i}" aria-label="יום ${d}, לא פנוי כל היום">כל היום</button>`).join('');
+  if(!m){$('mine').textContent='';return}
+  const w=weekDoc(m.id,week),l=w?.shifts||[],old=l.filter(s=>!SH.some(h=>h[1]===s.s&&h[2]===s.e));
+  g.querySelectorAll('.dy').forEach((e,i)=>{e.lastChild.textContent=dm(week+i);e.firstChild.className=week+i===today()?'now':''});
+  g.querySelectorAll('.all').forEach((b,i)=>b.setAttribute('aria-pressed',full(l,week+i)));
+  g.querySelectorAll('[data-k]').forEach(b=>{const h=SH[b.dataset.k],i=+b.dataset.i;b.setAttribute('aria-pressed',l.some(s=>s.d===ds(week+i)&&s.s===h[1]&&s.e===h[2]));b.setAttribute('aria-label',`יום ${DN[i]}, ${h[0]}`)});
+  $('mine').innerHTML=`<p>${!w?'עוד לא עדכנת את השבוע הזה, אז החברים רואים סימן שאלה.':l.length?'השבוע הזה מעודכן, והחברים רואים אותו.':'מסומן: אין לך משמרות השבוע, הכול פנוי.'}</p>`+(old.length?'<b>משמרות ישנות עם שעות</b>'+old.map(s=>`<div class="sh"><span>יום ${DN[dow(dn(s.d))]}, ${lab(s)}</span><button data-a="dels" data-d="${esc(s.d)}" data-s="${esc(s.s)}" data-e="${esc(s.e)}">להסיר</button></div>`).join(''):'')+`<div class="row" style="margin-top:14px"><button data-a="copy">כמו בשבוע הקודם</button>${w?'':'<button data-a="allfree">אין לי משמרות השבוע</button>'}</div>`;
+}
+function rCrew(){const me_=me();$('my').hidden=!me_;if(me_){$('myface').innerHTML=face(me_);$('myname').textContent=me_.name;$('mylab').textContent=me_.photo?'להחליף תמונה':'להוסיף תמונת פרופיל';$('myup').hidden=!assets}$('crew').innerHTML=S.members.map(m=>`<button data-a="editm" data-v="${esc(m.id)}">${face(m)}<b>${esc(m.name)}</b><span class="soft">${m.partner?'+ '+esc(m.partner):''} ${m.uid?'':'עוד לא נכנס/ה'}</span></button>`).join('')}
+
+const saveWeek=(w,f)=>run(async()=>{const m=me();if(!m||!ready('weeks'))return;const c=weekDoc(m.id,w)?.shifts||[];const k=s=>s.d+s.s+s.e,seen={};const shifts=f(c.map(s=>({...s}))).filter(s=>!seen[k(s)]&&(seen[k(s)]=1));await db.doc(`weeks/${m.id}_${ds(w)}`).set({m:m.id,week:ds(w),shifts})});
+const myR=v=>S.rsvps.find(r=>r.meet===v&&r.m===me()?.id)||{};
+const saveR=(id,p)=>run(async()=>{const m=me();if(!m||!ready('rsvps'))return;const o=S.rsvps.find(r=>r.meet===id&&r.m===m.id)||{};await db.doc(`rsvps/${id}_${m.id}`).set({meet:id,m:m.id,st:o.st||'yes',plus:!!o.plus,car:!!o.car,drive:!!o.drive,seats:o.seats??4,ride:o.ride||'',rideb:o.rideb??o.ride??'',leg:o.leg||'',own:o.own||'',from:o.from||'',to:o.to||'',cal:o.cal||'',...p})});
+function openMeet(x,n,type){mType=x?.type||type||'other';const T=TY[mType]||TY.other,trip=T.m&&mType!=='other',day=trip||T.r,d=n||today()+(span(today(),day?'09:00':$('wa').value||'19:00',day?'18:00':$('wb').value||'23:00')[0]<=now()?1:0);editMeet=x?.id||null;$('mh').textContent=(x?'עריכה: ':'')+T.n;$('mt').value=x?.title||(mType==='other'?'':T.n);
+  $('mk').textContent=x?'':'ייפתחו לך: '+[T.g?G[0]:'',G[1],T.r?G[2]:'',T.l?G[3]:'','מי מגיע'].filter(Boolean).join(', ')+'.';$('m2w').hidden=!T.m;$('md').value=x?.date||ds(d);$('m2').value=x?.date2||(T.m?ds(trip?d+1:d):'');$('ma').value=x?.a||(day?'09:00':$('wa').value||'19:00');$('mb').value=x?.b||(day?'18:00':$('wb').value||'23:00');sugs=sugg(mType,x?.gear);drawSugs();$('mdup').hidden=true;$('mr').value='';fillFree();$('mp').value=x?.place||'';$('mn').value=x?.note||'';$('mm').value=x?.min||4;$('d-meet').showModal()}
+const draft=()=>({date:$('md').value,date2:$('m2w').hidden?'':$('m2').value,a:$('ma').value||'09:00',b:$('mb').value||'18:00'});
+function fillFree(){const x=draft();if(!x.date){$('mfree').textContent='';return}const c=avail(x);$('mfree').textContent=`פנויים: ${c.free.map(m=>m.name).join(', ')||'אף אחד עדיין'}.`+(c.busy.length?` במשמרת: ${c.busy.map(m=>m.name).join(', ')}.`:'')+(c.unk.length?` לא עדכנו: ${c.unk.length}.`:'')}
+let nid='',sugs=[],dupId=null;
+const gm=u=>{try{const x=new URL(u),h=x.hostname;return x.protocol==='https:'&&(h==='maps.app.goo.gl'||(h==='goo.gl'&&x.pathname.startsWith('/maps'))||(/^(www\.|maps\.)?google\.(com|co\.[a-z]{2}|[a-z]{2,3})$/.test(h)&&(h.startsWith('maps.')||x.pathname.startsWith('/maps'))))?x:null}catch{return null}};
+const parseMap=v=>{const m=String(v).match(/https:\/\/\S+/),x=m&&gm(m[0]);if(!x)return null;let n=v.slice(0,m.index).trim();const route=x.pathname.startsWith('/maps/dir');try{n=n||decodeURIComponent((x.pathname.match(/\/place\/([^/@]+)/)||[])[1]||'').replace(/\+/g,' ')}catch{}return{u:x.href,r:route,t:(n||(route?'מסלול בגוגל מפות':'נקודה בגוגל מפות')).slice(0,100)}};
+const spot=g=>{const m=(g.u||'').match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||(g.u||'').match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);return m?m[1]+','+m[2]:g.t};
+const drawSugs=()=>{$('msugw').hidden=!sugs.length;$('msug').innerHTML=sugs.map((g,i)=>`<button type="button" data-a="sug" data-v="${i}" aria-pressed="${!!g.on}">${esc(g.t)}</button>`).join('')};
+const drawASug=()=>{const x=S.meets.find(z=>z.id===addTo?.[0]),l=x&&addTo[1]==='gear'?sugg(x.type,x.gear):[];$('asugw').hidden=!l.length;$('asug').innerHTML=l.map(g=>`<button type="button" data-a="addsug" data-v="${esc(g.t)}">${esc(g.t)}</button>`).join('')};
+const showDup=z=>{dupId=z.id;$('mdup').hidden=false;$('mdup').innerHTML=`<p><b>כבר יש אירוע דומה באותו יום:</b><br>${esc(z.title)}, ${when(z)}, ${esc(z.a)}</p><button type="button" data-a="seedup" style="margin-top:10px">לעבור לאירוע הקיים</button>`;$('mdup').scrollIntoView({block:'nearest'})};
+function openAdd(id,k){addTo=[id,k];$('ah').textContent={gear:'פריט ציוד',stops:'נקודה או מסלול',lodge:'הצעת לינה'}[k];$('al').textContent={gear:'מה להביא?',stops:'שם המקום',lodge:'שם המקום'}[k];$('at').value=$('au').value=$('ac').value=$('an').value='';$('aq').value=1;document.querySelectorAll('.glo').forEach(e=>e.hidden=k!=='gear');$('ap').checked=false;$('apw').hidden=k!=='gear';$('mapw').hidden=$('akw').hidden=k!=='stops';$('aul').hidden=k==='gear';$('ak').checked=false;$('at').required=k!=='stops';$('aut').textContent=k==='stops'?'קישור מגוגל מפות (לא חובה)':'קישור (לא חובה)';document.querySelectorAll('.alo').forEach(e=>e.hidden=k!=='lodge');drawASug();$('d-add').showModal()}
+function openMem(m){editMem=m?.id||null;photo=null;$('ph').textContent=m?'הפרופיל של '+m.name:'חבר חדש';$('pn').value=m?.name||'';$('pp').value=m?.partner||'';$('pfile').value='';$('pface').innerHTML=m?face(m):'';$('pphoto').hidden=!assets;$('punlink').hidden=!(m&&m.uid===uid);$('pdel').hidden=!m;$('d-mem').showModal()}
+const drawCands=()=>{$('cands').innerHTML=rs(carMeet,'yes').filter(rides).map(r=>`<button data-a="cand" data-v="${esc(r.m)}" aria-pressed="${cands.includes(r.m)}">${face(mem(r.m))}${esc(mem(r.m).name)}</button>`).join('')};
+const rnd=n=>{const lim=Math.floor(2**32/n)*n,a=new Uint32Array(1);do crypto.getRandomValues(a);while(a[0]>=lim);return a[0]%n};
+function sure(b,fn){if(b.dataset.sure)return fn();b.dataset.sure=1;const t=b.textContent;b.textContent='בטוח? ללחוץ שוב';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent=t}},4000)}
+async function draw(){
+  const id=carMeet,x=S.meets.find(m=>m.id===id),pool=cands.filter(mem);if(!x||!pool.length)return toast('צריך לסמן לפחות מישהו אחד.');
+  const k=Math.min(Math.max(1,+$('cn').value||1),pool.length),bag=[...pool],win=[];while(win.length<k)win.push(bag.splice(rnd(bag.length),1)[0]);
+  $('carset').hidden=true;$('spin').hidden=false;$('spin').textContent='מגרילים…';
+  const ok=await run(async()=>{await db.doc('meets/'+id).update({drivers:win,draws:(+x.draws||0)+1});return true});
+  if(!ok){$('carset').hidden=false;$('spin').hidden=true;return}
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&pool.length>1)for(let i=0;i<20;i++){$('spin').innerHTML=face(mem(pool[i%pool.length])||{name:'?'});await new Promise(r=>setTimeout(r,50+i*i*.9))}
+  const W=win.map(mem).filter(Boolean);$('spin').innerHTML=W.map(m=>face(m)).join('')+`<h3>${W.map(m=>esc(m.name)).join(', ')}</h3><p>${W.length>1?'מוציאים':'מוציא/ה'} את הרכב. בלי ערעורים.</p>`;
+}
+const saveCom=async n=>{$('comrules').hidden=$('comdone').hidden=true;$('comres').textContent='רגע…';try{if(comMode==='ren'){await SITE.rename(n);$('d-com').close();return}
+  newHash=await SITE.create(n);$('comres').textContent=`"${n}" מוכנה. שלחו את הקישור לאנשים שלה:`;$('comwa').href=inv(n,SITE.link(newHash));$('comdone').hidden=false;$('cname').value='';setName(gname)}catch(e){if(e?.code==='permission-denied'){$('comres').textContent='';$('comrules').hidden=false;$('rulesurl').href=SITE.rulesUrl()}else $('comres').textContent='אין חיבור כרגע. נסו שוב.'}};
+let comMode='new';const openCom=k=>{comMode=k;$('comh').textContent=k==='ren'?'שם הקהילה':'קהילה חדשה';$('comp').hidden=$('comj').hidden=k==='ren';$('comres').textContent='';$('comrules').hidden=$('comdone').hidden=true;$('cname').value=k==='ren'?gname:'';$('d-com').showModal()};
+const A={
+  mapfind:()=>{const a=document.createElement('a');a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent($('at').value.trim()||'ישראל');a.target='_blank';a.rel='noopener';a.click()},
+  newcom:()=>openCom('new'),rencom:()=>openCom('ren'),swcom:v=>SITE.go(v),gocom:()=>SITE.go(newHash),
+  cprules2:async(v,b)=>{try{await navigator.clipboard.writeText(SITE.rulesText);b.textContent='הועתק'}catch{toast('ההעתקה לא הצליחה, נסו שוב.')}},
+  join:v=>{joinId=v;drawJoin();$('d-join').showModal()},full:()=>{$('d-join').close();showM(joinId)},openm:v=>{openM.has(v)?openM.delete(v):openM.add(v);render()},
+  undraw:(v,b)=>sure(b,()=>run(async()=>{await db.doc('meets/'+v).update({drivers:[],draws:0});toast('ההגרלה בוטלה.')})),
+  seedup:()=>{$('d-meet').close();A.join(dupId)},
+  sug:v=>{sugs[v].on=!sugs[v].on;drawSugs()},
+  addsug:v=>run(async()=>{const[id]=addTo,x=S.meets.find(z=>z.id===id),g=x&&sugg(x.type,x.gear).find(g=>g.t===v);if(g)await db.doc('meets/'+id).update({gear:sugItems([g])})}),
+  tab:v=>{tab=v;scrollTo(0,0);render()},pre:v=>{[,$('wa').value,$('wb').value]=PRE[v];render()},
+  day:v=>{dayBox(+v);$('d-day').showModal()},close:(v,b)=>b.closest('dialog').close(),
+  newmeet:v=>{$('d-day').close();wantDay=+v||0;$('types').innerHTML=Object.entries(TY).map(([k,t])=>`<button data-a="type" data-v="${k}" style="--t:${t.c}"><b>${t.n}</b><small>${t.d}</small></button>`).join('');$('d-type').showModal()},
+  type:v=>{$('d-type').close();openMeet(null,wantDay,v)},
+  find:()=>{const x=draft(),L=x.date2>x.date?dn(x.date2)-dn(x.date):0;let b=null;for(let n=today()+1;n<today()+60;n++){const c=avail({...x,date:ds(n),date2:L?ds(n+L):''}).free.length;if(c&&(!b||c>b.c))b={n,c}}if(!b)return toast('אין עדיין מספיק משמרות מעודכנות.');$('md').value=ds(b.n);if(!$('m2w').hidden)$('m2').value=ds(b.n+L);fillFree()},
+  add:(v,b)=>openAdd(v,b.dataset.k),
+  take:(v,b)=>run(async()=>{const m=me(),{k,i}=b.dataset,x=S.meets.find(z=>z.id===v);if(m&&x)await db.doc('meets/'+v).update({[k]:{[i]:{w:{[m.id]:!x[k]?.[i]?.w?.[m.id]}}}})}),
+  qty:(v,b)=>run(async()=>{const m=me(),{i,k}=b.dataset,g=S.meets.find(z=>z.id===v)?.gear?.[i];if(m&&g)await db.doc('meets/'+v).update({gear:{[i]:{w:{[m.id]:Math.min(999,Math.max(0,cnt(g,m.id)+ +k))}}}})}),
+  item:(v,b)=>{const i=b.dataset.i,g=S.meets.find(z=>z.id===v)?.gear?.[i],m=me();if(!g)return;editItem=[v,i];$('it').value=g.t;$('iq').value=need(g);$('iql').textContent=g.p?'כמה לכל אחד?':'כמה צריך?';$('imw').hidden=!m||!!g.p;$('im').value=m&&!g.p?cnt(g,m.id):0;$('ino').value=g.n||'';$('d-item').showModal()},
+  delitem:(v,b)=>sure(b,()=>run(async()=>{const[id,i]=editItem;await db.doc('meets/'+id).update({gear:{[i]:{x:true}}});$('d-item').close()})),
+  rem:(v,b)=>sure(b,()=>run(()=>db.doc('meets/'+v).update({[b.dataset.k]:{[b.dataset.i]:{x:true}}}))),
+  leg:(v,b)=>{const g=b.dataset.k,r=myR(v);if(g==='none'){routeId=v;$('rfrom').value=r.from||'';$('rto').value=r.to||'';return $('d-route').showModal()}const x=S.meets.find(z=>z.id===v);saveR(v,{leg:g,from:'',to:'',own:g?r.own||'':'',drive:g||TY[x?.type]?.s?!!r.drive:false,...(g==='go'?{rideb:''}:g==='back'?{ride:''}:{})})},
+  own:(v,b)=>saveR(v,b.dataset.k==='y'?{own:'y',drive:true,ride:'',rideb:''}:{own:'n',drive:false}),
+  drive:v=>{const r=myR(v),d=!r.drive;saveR(v,{drive:d,own:r.leg?d?'y':'n':'',...(d?{ride:'',rideb:''}:{})})},
+  ride:(v,b)=>{const r=myR(v),{i,k}=b.dataset,x=S.meets.find(z=>z.id===v),y=rs(v,'yes'),dr=drvs(x,y),d=dr.find(z=>z.m===i),p={};if(!d)return;for(const[g,,f]of LG){if(!inLeg(d,g)||!inLeg(r,g))continue;if(k==='off'){if(rideOf(r,f)===i)p[f]=''}else if(seatsLeft(y,dr,d,g,f)>=1+(r.plus?1:0))p[f]=i}saveR(v,p)},
+  editmeet:v=>openMeet(S.meets.find(x=>x.id===v)),
+  delmeet:(v,b)=>sure(b,()=>run(async()=>{await db.doc('meets/'+v).delete();for(const r of S.rsvps.filter(r=>r.meet===v))await db.doc('rsvps/'+r.id).delete()})),
+  rsvp:(v,b)=>saveR(v,{st:b.dataset.k}),
+  wk:v=>{week+=+v;render()},
+  allday:(v,b)=>{const w=week,n=w+ +b.dataset.i,d=ds(n);saveWeek(w,l=>{const o=l.filter(s=>!(s.d===d&&SH.some(h=>h[1]===s.s&&h[2]===s.e)));return full(l,n)?o:[...o,...SH.map(h=>({d,s:h[1],e:h[2]}))]})},
+  tog:(v,b)=>{const w=week,d=ds(w+ +b.dataset.i),[,a,e]=SH[b.dataset.k],is=s=>s.d===d&&s.s===a&&s.e===e;saveWeek(w,l=>l.some(is)?l.filter(s=>!is(s)):[...l,{d,s:a,e}])},
+  dels:(v,b)=>saveWeek(week,l=>l.filter(s=>!(s.d===b.dataset.d&&s.s===b.dataset.s&&s.e===b.dataset.e))),
+  allfree:()=>saveWeek(week,()=>[]),copy:()=>{const p=weekDoc(me()?.id,week-7)?.shifts;if(!p?.length)return toast('אין משמרות בשבוע הקודם.');saveWeek(week,l=>[...l,...p.map(s=>({...s,d:ds(dn(s.d)+7)}))])},
+  editme:()=>me()&&openMem(me()),editm:v=>openMem(mem(v)),addm:()=>openMem(null),
+  claim:v=>run(async()=>{if(!ready('members'))return;if(mem(v)?.uid){uid=mem(v).uid;SITE.setUid(uid);return render()}fresh=true;await db.doc('members/'+v).update({uid})}),
+  unlink:()=>run(async()=>{uid=SITE.rid(16);SITE.setUid(uid);$('d-mem').close();render()}),
+  delm:(v,b)=>sure(b,()=>run(async()=>{await db.doc('members/'+editMem).delete();$('d-mem').close()})),
+  car:v=>{carMeet=v;const y=rs(v,'yes').filter(rides);cands=y.filter(r=>r.car&&!r.leg).map(r=>r.m);$('cn').value=Math.max(1,Math.ceil((y.length+y.filter(r=>r.plus).length)/5));$('carset').hidden=false;$('spin').hidden=true;drawCands();$('d-car').showModal()},
+  cand:v=>{cands=cands.includes(v)?cands.filter(x=>x!==v):[...cands,v];drawCands()},draw
+};
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b)A[b.dataset.a](b.dataset.v,b)});
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-a=cal]');if(a){const x=S.meets.find(z=>z.id===a.dataset.v);if(x)saveR(x.id,{cal:sig(x)});$('d-cal').close()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.a==='plus')saveR(t.dataset.v,{plus:t.checked});if(t.dataset.a==='hascar')saveR(t.dataset.v,{car:t.checked});if(t.dataset.a==='seats')saveR(t.dataset.v,{seats:+t.value});if(t.id==='md'&&!$('m2w').hidden&&$('m2').value<t.value)$('m2').value=ds(dn(t.value)+(mType==='other'?0:1));if(['md','m2','ma','mb'].includes(t.id))fillFree();if(t.id==='wa'||t.id==='wb')render()});
+document.addEventListener('toggle',e=>{const k=e.target.dataset?.k;if(k&&e.target.isConnected)e.target.open?shut.delete(k):shut.add(k)},true);
+$('addf').addEventListener('submit',e=>{e.preventDefault();const[id,k]=addTo||[],u=$('au').value.trim();let t=$('at').value.trim(),mp=null;if(!id)return;if(k==='stops'&&u){mp=parseMap(u);if(!mp)return toast('זה לא נראה כמו קישור מגוגל מפות.');t=t||mp.t}if(!t)return toast('צריך שם או קישור.');if(k==='lodge'&&u&&!u.startsWith('https://'))return toast('הקישור צריך להתחיל ב-https://');const o={t,o:Date.now(),w:{}};if(k==='gear'){o.p=$('ap').checked;o.q=Math.max(1,Math.floor(+$('aq').value)||1);o.n=$('an').value.trim()}if(k==='stops'){o.u=mp?.u||'';o.k=$('ak').checked||mp?.r?'r':''}if(k==='lodge'){o.u=u;o.c=$('ac').value.trim()}run(async()=>{await db.doc('meets/'+id).update({[k]:{[uidn()]:o}});$('d-add').close()})});
+$('comf').addEventListener('submit',e=>{e.preventDefault();const n=$('cname').value.trim();if(n)saveCom(n)});
+$('comj').addEventListener('submit',e=>{e.preventDefault();if(!SITE.go(($('cjoin').value.split('#')[1]||'').trim()))toast('זה לא קישור תקין של קהילה.')});
+$('routef').addEventListener('submit',e=>{e.preventDefault();const from=$('rfrom').value.trim(),to=$('rto').value.trim();if(!from||!to||!routeId)return;saveR(routeId,{leg:'none',from,to,own:'',drive:false,car:false,ride:'',rideb:''});$('d-route').close()});
+$('itf').addEventListener('submit',e=>{e.preventDefault();const m=me(),[id,i]=editItem||[],t=$('it').value.trim(),n=v=>Math.floor(+$(v).value)||0;if(!t||!id)return;const o={t,q:Math.max(1,n('iq')),n:$('ino').value.trim()};if(m&&!$('imw').hidden)o.w={[m.id]:Math.max(0,n('im'))};run(async()=>{await db.doc('meets/'+id).update({gear:{[i]:o}});$('d-item').close()})});
+$('joinf').addEventListener('submit',e=>{e.preventDefault();const name=$('joinname').value.trim();if(name)run(async()=>{if(!ready('members')||me())return;fresh=true;await db.collection('members').add({name,uid,partner:'',photo:'',at:Date.now()});$('joinname').value=''})});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(week<wkOf(today()))week=wkOf(today());render()}});
+$('meetf').addEventListener('submit',e=>{e.preventDefault();const m=me(),T=TY[mType]||TY.other,d2=draft().date2,o={title:$('mt').value.trim(),type:mType,date:$('md').value,date2:d2>$('md').value?d2:'',a:$('ma').value,b:$('mb').value,place:$('mp').value.trim(),note:$('mn').value.trim(),min:Math.max(1,+$('mm').value||1)},id=editMeet;if(!o.title)return;const mv=$('mr').value.trim(),mp=mv?parseMap(mv):null;if(mv&&!mp)return toast('הקישור לא נראה כמו קישור מגוגל מפות.');const st=mp?{stops:{[uidn()]:{t:mp.t,u:mp.u,k:mp.r?'r':'',o:Date.now(),w:{}}}}:{};if(d2&&d2<o.date)return toast('תאריך הסיום לפני תאריך ההתחלה.');const was=S.meets.find(z=>z.id===id),chk=!was||was.title!==o.title||was.date!==o.date||(was.date2||'')!==o.date2||was.a!==o.a,d0=chk&&dupOf(o,id);if(d0)return showDup(d0);run(async()=>{const du=chk&&dupOf(o,id);if(du)return showDup(du);if(id){const g=sugItems(sugs.filter(g=>g.on));await db.doc('meets/'+id).update({...o,...st,...(Object.keys(g).length?{gear:g}:{})})}else{if(!m)return;const r=await db.collection('meets').add({...o,...st,by:m.id,drivers:[],draws:0,gear:sugItems(sugs.filter(g=>g.on))});nid=r.id;await db.doc(`rsvps/${r.id}_${m.id}`).set({meet:r.id,m:m.id,st:'yes',plus:false,car:false})}$('d-meet').close();showM(id||nid)})});
+const shrink=async f=>{const u=URL.createObjectURL(f);try{const im=new Image();im.src=u;await im.decode();const s=Math.min(im.naturalWidth,im.naturalHeight),c=document.createElement('canvas');c.width=c.height=360;c.getContext('2d').drawImage(im,(im.naturalWidth-s)/2,(im.naturalHeight-s)/3,s,s,0,0,360,360);return await new Promise(r=>c.toBlob(r,'image/jpeg',.86))}catch{toast('לא הצלחתי לפתוח את התמונה. נסו JPG או PNG.')}finally{URL.revokeObjectURL(u)}};
+$('pfile').addEventListener('change',async e=>{const f=e.target.files[0],b=f&&await shrink(f);if(!b)return;photo=b;$('pface').innerHTML='<span class="f"></span>';$('pface').firstChild.style.backgroundImage=`url(${URL.createObjectURL(b)})`});
+$('myfile').addEventListener('change',async e=>{const f=e.target.files[0],m=me(),b=f&&await shrink(f);e.target.value='';if(b&&m)run(async()=>{toast('מעלה תמונה…');await db.doc('members/'+m.id).update({photo:(await assets.upload(b)).id});toast('התמונה נשמרה.')})});
+$('memf').addEventListener('submit',e=>{e.preventDefault();const id=editMem,ph=photo,o={name:$('pn').value.trim(),partner:$('pp').value.trim()};if(!o.name)return;run(async()=>{if(ph&&assets)o.photo=(await assets.upload(ph)).id;if(id)await db.doc('members/'+id).update(o);else await db.collection('members').add({photo:'',...o,uid:'',at:Date.now()});$('d-mem').close()})});
+const note=t=>{$('note').hidden=!t;$('note').firstChild.textContent=t||''};
+
+const FI=['joinname','wa','wb','mt','md','m2','ma','mb','mp','mn','mm','pn','pp','at','au','ac'];
+async function start(d){
+  for(const[k,v]of Object.entries(d?.f||{}))if($(k))$(k).value=v;
+  if(d?.tab){tab=d.tab==='mine'?'free':d.tab;week=Math.max(d.week||0,wkOf(today()));editMeet=d.em;editMem=d.ep;mType=d.mType||'other';addTo=d.addTo;$('m2w').hidden=!TY[mType]?.m;$('apw').hidden=addTo?.[1]!=='gear';document.querySelectorAll('.alo').forEach(e=>e.hidden=addTo?.[1]!=='lodge');if(d.dlg)$(d.dlg)?.showModal()}
+  timer=setTimeout(()=>note('הנתונים לא נטענים כרגע. בודק שוב ברקע.'),10000);
+  const[D,U,As]=await Promise.all(['db','user','assets'].map(n=>window.claude?.use?window.claude.use(n).catch(()=>null):null));
+  db=D;assets=As;if(!db){clearTimeout(timer);return note('לא הצלחתי להתחבר. פתחו שוב את הקישור.')}
+  uid=U?await U.id():null;canW=!U||(await U.can('data.write'))!==false;
+  const old=ds(wkOf(today())-14);
+  const sub=(k,qr,sort)=>qr.onSnapshot(s=>{S[k]=s.docs.map(x=>({...x.data(),id:x.id}));if(sort)S[k].sort(sort);if(!s.metadata.fromCache)live[k]=true;
+    if(live.members&&live.weeks&&live.meets&&live.rsvps){live.any=true;clearTimeout(timer);note(!uid||!canW?'צפייה בלבד. כדי לעדכן משמרות ולהצטרף למפגשים, בקשו ממי ששלח את הקישור הזמנה עם הרשאת עריכה.':'')}render()},()=>{clearTimeout(timer);note('החיבור לנתונים נותק. פתחו שוב את הקישור.')});
+  sub('members',db.collection('members'),(a,b)=>(a.at||0)-(b.at||0));sub('weeks',db.collection('weeks').where('week','>=',old));sub('meets',db.collection('meets'));sub('rsvps',db.collection('rsvps'));
+}
+SITE.onPhotos=()=>render();
+const hot=null;
+hot?.snapshot?.(()=>({tab,week,mType,addTo,em:editMeet,ep:editMem,dlg:['d-meet','d-mem','d-add'].find(i=>$(i).open),f:Object.fromEntries(FI.map(i=>[i,$(i).value]))}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>

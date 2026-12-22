@@ -1682,5 +1682,10 @@ hot?.snapshot?.(()=>({tab,week,mType,addTo,em:editMeet,ep:editMem,dlg:['d-meet',
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>
+<script>
+// pick up a new version by itself: compare with version.txt, refresh the saved copy, reload once
+{const V='460008bdc791';let busy=false;const check=async()=>{if(busy||document.hidden||document.querySelector('dialog[open]'))return;busy=true;try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'}),n=r.ok?(await r.text()).trim():V;if(/^[0-9a-f]{12}$/.test(n)&&n!==V&&sessionStorage.getItem('upd')!==n){sessionStorage.setItem('upd',n);await fetch(location.pathname+location.search,{cache:'reload'});if(!document.querySelector('dialog[open]'))location.reload()}}catch{}busy=false};
+check();document.addEventListener('visibilitychange',check);setInterval(check,300000)}
+</script>
 </body>
 </html>

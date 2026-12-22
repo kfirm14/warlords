@@ -1,0 +1,23 @@
+# אדוני המלחמות (warlords)
+
+Hebrew, right-to-left web app for a group of friends: weekly shifts, who is free, meetups and trips, gear, cars, map links, separate communities. Live at https://kfirm14.github.io/warlords/ (GitHub Pages, branch `main`, root). The owner is not a programmer and works from an iPhone: answer him in simple Hebrew.
+
+## Files
+- `index.html`, `version.txt`: built output that the site serves. Never edit by hand.
+- `dev/src.html`: the whole app (markup, styles, logic). Edit this.
+- `dev/adapter.js`: Firestore connection, communities, first-time setup screen. Exposes `window.claude.use('db'|'user'|'assets')` and `window.SITE`.
+- `dev/build.py`: bundles both into `index.html` and stamps `version.txt`; open pages use it to refresh themselves.
+
+## Change and release
+    cd dev && npm install && python3 build.py
+    python3 test_ui.py && python3 test_firestore.py && python3 test_update.py   # needs Playwright and Pillow
+    cp index.html version.txt .. && cd .. && git add -A && git commit && git push origin HEAD:main
+Pages takes a minute or two to deploy.
+
+## Rules to keep
+- This repository is public. Never commit a community link, a group id, or anyone's data. The part of a link after `#` is that community's key.
+- Data lives at `groups/{32-char id}/{collection}/{doc}`: `members`, `weeks`, `meets`, `rsvps`, `photos`, `meta`. The Firestore rules (text in `adapter.js`) allow access only to someone who knows the id. Do not loosen them to a recursive wildcard: that would allow listing groups.
+- Existing data must keep loading after every change; add fields with defaults, do not rename them.
+- Shifts: morning 07-15, evening 15-23, night 23-07. A week with no `weeks` document means "not updated yet", not "free".
+- Look: black and blue only. Gear lists start empty; ready items are only suggestions.
+- Escape every value from the database with `esc()`.

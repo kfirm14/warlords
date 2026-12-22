@@ -1,0 +1,8 @@
+node_modules/
+dev/index.html
+dev/version.txt
+dev/a.min.js
+dev/w/
+dev/u/
+dev/*.png
+__pycache__/
