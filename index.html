@@ -1553,7 +1553,7 @@ function card(x){
   ${clash?`<p class="warn">שימו לב: יש לך משמרת ביום ${DN[dow(dn(clash.d))]}, ${lab(clash)}.</p>`:''}
   ${m?box(x,ty,m,r):''}
   ${sg?cars(x,y,dr,m,r):''}${gear(x,m)}${stops(x)}${ty.l?lodge(x,m):''}
-  ${calBtn(x,y,r)}<div class="car" ${ty.s&&dr.length&&!drv.length?'hidden':''}>${ty.s&&!dr.length?'<span class="soft">אף אחד לא התנדב לנהוג? ההגרלה תחליט.</span>':''}${drv.length?`<b>${drv.length>1?'מוציאים':'מוציא/ה'} את הרכב</b><div class="row">${drv.map(d=>face(d)+`<span>${esc(d.name)}</span>`).join('')}</div>${x.draws>1?`<span class="soft">הוגרל ${+x.draws} פעמים</span>`:''}${gone.length?`<span class="warn">${gone.map(d=>esc(d.name)).join(', ')} כבר לא ברשימת המגיעים. כדאי להגריל שוב.</span>`:''}`:''}<button data-a="car" data-v="${esc(x.id)}" ${y.length?'':'disabled'}>${drv.length?'להגריל שוב':'הגרלת רכב'}</button></div>
+  ${calBtn(x,y,r)}<div class="car" ${ty.s&&dr.length&&!drv.length?'hidden':''}>${ty.s&&!dr.length?'<span class="soft">אף אחד לא התנדב לנהוג? ההגרלה תחליט.</span>':''}${drv.length?`<b>${drv.length>1?'מוציאים':'מוציא/ה'} את הרכב</b><div class="row">${drv.map(d=>face(d)+`<span>${esc(d.name)}</span>`).join('')}</div>${x.draws>1?`<span class="soft">הוגרל ${+x.draws} פעמים</span>`:''}${gone.length?`<span class="warn">${gone.map(d=>esc(d.name)).join(', ')} כבר לא ברשימת המגיעים. כדאי להגריל שוב.</span>`:''}`:''}<button data-a="car" data-v="${esc(x.id)}" ${y.length?'':'disabled'}>${drv.length?'להגריל שוב':'הגרלת רכב'}</button>${drv.length||x.draws?`<button data-a="undraw" data-v="${esc(x.id)}">לבטל את ההגרלה</button>`:''}</div>
   <div class="row"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">לשתף בוואטסאפ</a><button data-a="delmeet" data-v="${esc(x.id)}">למחוק</button></div></div></article>`;
 }
 function rMeet(){
@@ -1608,6 +1608,7 @@ const A={
   newcom:()=>openCom('new'),rencom:()=>openCom('ren'),swcom:v=>SITE.go(v),gocom:()=>SITE.go(newHash),
   cprules2:async(v,b)=>{try{await navigator.clipboard.writeText(SITE.rulesText);b.textContent='הועתק'}catch{toast('ההעתקה לא הצליחה, נסו שוב.')}},
   join:v=>{joinId=v;drawJoin();$('d-join').showModal()},full:()=>{$('d-join').close();A.tab('meet')},
+  undraw:(v,b)=>sure(b,()=>run(async()=>{await db.doc('meets/'+v).update({drivers:[],draws:0});toast('ההגרלה בוטלה.')})),
   seedup:()=>{$('d-meet').close();A.join(dupId)},
   sug:v=>{sugs[v].on=!sugs[v].on;drawSugs()},
   addsug:v=>run(async()=>{const[id]=addTo,x=S.meets.find(z=>z.id===id),g=x&&sugg(x.type,x.gear).find(g=>g.t===v);if(g)await db.doc('meets/'+id).update({gear:sugItems([g])})}),
