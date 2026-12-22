@@ -2,8 +2,9 @@ import base64,threading,http.server,functools
 from playwright.sync_api import sync_playwright
 src=open('index.html',encoding='utf-8').read();import re
 # real Firestore library, no server here: treat its local view as confirmed
-n=len(re.findall(r'metadata:\{fromCache:\w+\.metadata\.fromCache\}',src));assert n==1,n
-import os;os.makedirs('w',exist_ok=True);open('w/t.html','w').write(re.sub(r'metadata:\{fromCache:\w+\.metadata\.fromCache\}','metadata:{fromCache:false}',src));open('w/index.html','w').write(src)
+PAT=r'(\w+\[\w+\]=)\w+\.metadata\.fromCache'
+n=len(re.findall(PAT,src));assert n==1,n
+import os;os.makedirs('w',exist_ok=True);open('w/t.html','w').write(re.sub(PAT,r'\1false',src));open('w/index.html','w').write(src)
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a):pass
 sv=http.server.ThreadingHTTPServer(('127.0.0.1',8123),functools.partial(H,directory='w'));threading.Thread(target=sv.serve_forever,daemon=True).start()

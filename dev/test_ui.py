@@ -11,7 +11,7 @@ window.ST=st;window.FIRE=fire;
 const db={collection:c=>col(c),doc:p=>({set:async d=>{st[p]=d;fire()},update:async d=>{if(!st[p])throw{code:'invalid_argument'};const mg=(a,b)=>{const o={...a};for(const k in b)o[k]=b[k]&&typeof b[k]=='object'&&!Array.isArray(b[k])?mg(o[k]||{},b[k]):b[k];return o};st[p]=mg(st[p],d);fire()},delete:async()=>{delete st[p];fire()}})};
 window.claude={use:async n=>({db,user:{id:async()=>'u1',can:async()=>true},assets:{upload:async()=>({id:'ph1'})}})[n]}})()'''
 mock+="""
-window.SITE={photos:{ph1:'data:image/jpeg;base64,AA=='},rid:()=>'r',setUid(){},onPhotos(){},link:h=>'https://x.test/#'+(h||'cur'),name:'אדוני המלחמות',onName(){},rulesText:'RULES',rulesUrl:()=>'https://console.firebase.google.com/x',list:[{h:'cur',n:'אדוני המלחמות',on:true}],comms(){return this.list},go(h){window.WENT=h;return !!h},
+window.SITE={guest:false,guests:[],openMeet:'',onGuests(){},eventLink:async()=>'https://x.test/#ev',photos:{ph1:'data:image/jpeg;base64,AA=='},rid:()=>'r',setUid(){},onPhotos(){},link:h=>'https://x.test/#'+(h||'cur'),name:'אדוני המלחמות',onName(){},rulesText:'RULES',rulesUrl:()=>'https://console.firebase.google.com/x',list:[{h:'cur',n:'אדוני המלחמות',on:true}],comms(){return this.list},go(h){window.WENT=h;return !!h},
  rename:async n=>{SITE.onName(n)},create:async n=>{if(!window.RULESOK)throw{code:'permission-denied'};SITE.list.push({h:'new',n});return 'new'}};"""
 import os;os.makedirs('w',exist_ok=True)
 open('w/m.html','w',encoding='utf-8').write(src.replace('<!--ADAPTER-->',''))
