@@ -32,7 +32,7 @@ if(conf){
   const ID=/^[a-z0-9]{32}$/,str=(v,n=200)=>typeof v==='string'?v.slice(0,n):'',obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
   const marks=w=>Object.fromEntries(Object.entries(obj(w)).filter(([,v])=>typeof v==='number'||typeof v==='boolean'));
   const cleanItems=o=>Object.fromEntries(Object.entries(obj(o)).filter(([,v])=>v&&typeof v==='object').map(([k,v])=>[k,{t:str(v.t,100),n:str(v.n),u:str(v.u,1000),c:str(v.c,40),k:str(v.k,2),p:!!v.p,x:!!v.x,o:+v.o||0,...(v.q===undefined?{}:{q:Math.max(1,+v.q||1)}),w:marks(v.w)}]));
-  const cleanMeet=d=>/^\d{4}-\d\d-\d\d$/.test(d?.date)&&/^\d\d:\d\d$/.test(d.a)&&/^\d\d:\d\d$/.test(d.b)?{title:str(d.title,60),type:str(d.type,10),date:d.date,date2:/^\d{4}-\d\d-\d\d$/.test(d.date2)?d.date2:'',a:d.a,b:d.b,place:str(d.place,100),note:str(d.note,300),min:Math.max(1,+d.min||1),by:str(d.by,40),drivers:Array.isArray(d.drivers)?d.drivers.filter(x=>typeof x==='string').slice(0,20):[],draws:+d.draws||0,lodgeOn:!!d.lodgeOn,gear:cleanItems(d.gear),stops:cleanItems(d.stops),lodge:cleanItems(d.lodge)}:null;
+  const cleanMeet=d=>/^\d{4}-\d\d-\d\d$/.test(d?.date)&&/^\d\d:\d\d$/.test(d.a)&&/^\d\d:\d\d$/.test(d.b)?{title:str(d.title,60),type:str(d.type,10),date:d.date,date2:/^\d{4}-\d\d-\d\d$/.test(d.date2)?d.date2:'',a:d.a,b:d.b,place:str(d.place,100),note:str(d.note,300),min:Math.max(1,+d.min||1),by:str(d.by,40),drivers:Array.isArray(d.drivers)?d.drivers.filter(x=>typeof x==='string').slice(0,20):[],draws:+d.draws||0,lodgeOn:!!d.lodgeOn,placeOn:!!d.placeOn,gear:cleanItems(d.gear),stops:cleanItems(d.stops),lodge:cleanItems(d.lodge),spots:cleanItems(d.spots)}:null;
   const cleanR=d=>({meet:str(d.meet,40),m:str(d.m,40),st:['yes','maybe','no'].includes(d.st)?d.st:'maybe',plus:!!d.plus,car:!!d.car,drive:!!d.drive,seats:Math.min(8,Math.max(1,+d.seats||4)),ride:str(d.ride,40),rideb:str(d.rideb,40),leg:['go','back','none'].includes(d.leg)?d.leg:'',own:str(d.own,1),from:str(d.from,60),to:str(d.to,60),cal:str(d.cal,60)});
   const cleanM=d=>({name:str(d.name,24)||'אורח',partner:str(d.partner,24),photo:str(d.photo,40),uid:str(d.uid,40),at:+d.at||0,c:!!d.c});
   const CL={meets:cleanMeet,rsvps:cleanR,members:cleanM},at=(E,...p)=>doc(fs,'groups',E,...p),rows=s=>s.docs.map(d=>({id:d.id,d:d.data()}));
@@ -75,7 +75,7 @@ if(conf){
     const wait=p=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j({code:'timeout'}),15000))]);
     const x=base.meets?.find(x=>x.id===X);if(!x)throw{code:'gone'};
     const E=rid(32),b=writeBatch(fs),ids=new Set(x.d.drivers||[]),{room,...d}=x.d;
-    for(const g of[d.gear,d.stops,d.lodge])for(const v of Object.values(obj(g)))for(const[m,c]of Object.entries(obj(v?.w)))if(c)ids.add(m);
+    for(const g of[d.gear,d.stops,d.lodge,d.spots])for(const v of Object.values(obj(g)))for(const[m,c]of Object.entries(obj(v?.w)))if(c)ids.add(m);
     for(const r of base.rsvps||[])if(r.d.meet===X){b.set(at(E,'rsvps',r.id),r.d);ids.add(r.d.m)}
     for(const p of people)if(ids.has(p.id)){const u=window.SITE.photos[p.d.photo];if(u)b.set(at(E,'photos',p.d.photo),{d:u});b.set(at(E,'members',p.id),{name:p.d.name,photo:u?p.d.photo:'',c:true})}
     b.set(at(E,'meets',X),d);await wait(b.commit());

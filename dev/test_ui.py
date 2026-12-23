@@ -92,6 +92,19 @@ with sync_playwright() as p:
     P.locator('[data-a=vote]').nth(1).click();w();X=P.locator('[data-a=pick]').nth(1);X.click();X.click();w(300)
     R=pg.evaluate("id=>Object.fromEntries(Object.values(ST).filter(v=>v.meet===id&&v.m).map(v=>[v.m,v]))",eid);assert pg.locator('[data-p]').count()==0 and '20.5' in H.inner_text() and R['m4']['st']=='maybe' and R['m4']['seats']==2 and [v['st'] for k,v in R.items() if k.startswith('x')]==['yes'],R
     H.locator('[data-a=revote]').click();pg.fill('#md','2027-05-27');pg.click('[data-a=addopt]');pg.click('#meetf .go');w(120);D=H.locator('[data-a=delmeet]');D.click();D.click();w(200);assert pg.locator('[data-p]').count()==0 and H.count()==0
+    # place vote for one evening: new event, then reopened while editing
+    pg.click('#fab');pg.click('#types [data-v=pub]');pg.fill('#mt','ארוחת ערב');pg.fill('#md','2027-07-07');pg.fill('#mp','ישן');pg.check('#mspot');assert not pg.is_visible('#mp') and pg.locator('#mspots .sh').count()==1;pg.click('[data-a=delspot]')
+    pg.fill('#msp','מסעדה א');pg.click('[data-a=addspot]');pg.fill('#msp','מסעדה א');pg.click('[data-a=addspot]');assert pg.locator('#mspots .sh').count()==1;pg.screenshot(path='p1.png')
+    pg.fill('#msp','https://www.google.com/maps/place/Vitrina/@32.07,34.77,17z');pg.click('#meetf .go');w(150)
+    H=pg.locator('.meet[data-m]',has_text='ארוחת ערב');tx=H.inner_text();assert 'המקום בהצבעה' in tx and 'הצבעה על מקום: 2 הצעות' in tx and 'Vitrina' in tx and 'ישן' not in tx,tx
+    H.locator('[data-a=add][data-k=spots]').click();pg.fill('#at','<b>ג');pg.fill('#au','http://x');pg.click('#addf .go');w();assert pg.is_visible('#d-add');pg.fill('#au','https://example.com');pg.click('#addf .go');w();assert '3 הצעות' in H.inner_text() and '<b>ג' in H.inner_text()
+    pg.click('nav [data-v=free]');W=pg.locator('.sn',has_text='ארוחת ערב');assert 'יש הצבעה על מקום' in W.inner_text();W.locator('button').click();pg.locator('#joinbox [data-a=take][data-k=spots]').nth(1).click();w();assert '1 קולות, מוביל' in pg.inner_text('#joinbox');pg.screenshot(path='p2.png');pg.click('#joinbox [data-a=close]')
+    pg.click('nav [data-v=meet]');X=H.locator('[data-a=pickspot]').nth(1);X.click();X.click();w(150);tx=H.inner_text();assert 'הצבעה על מקום:' not in tx and 'המקום בהצבעה' not in tx and tx.count('Vitrina')==2,tx
+    H.locator('[data-a=editmeet]').click();assert pg.input_value('#mp')=='Vitrina' and not pg.is_checked('#mspot');pg.check('#mspot');assert pg.locator('#mspots .sh').count()==3;pg.locator('[data-a=delspot]').nth(2).click();pg.fill('#msp','מסעדה ד');pg.click('#meetf .go');w(150);tx=H.inner_text();assert '3 הצעות' in tx and 'מסעדה ד' in tx and '<b>ג' not in tx and '1 קולות' in tx,tx
+    # together with a date vote
+    pg.click('#fab');pg.click('#types [data-v=pub]');pg.fill('#mt','סושי');pg.check('#mpoll');pg.check('#mspot');pg.fill('#msp','סושי א')
+    for d in ('2027-08-08','2027-08-09'): pg.fill('#md',d);pg.click('[data-a=addopt]')
+    pg.click('#meetf .go');w(150);P.locator('[data-a=take][data-k=spots]').click();w();assert P.locator('[data-a=pickspot]').count()==0;P.locator('[data-a=vote]').first.click();w();X=P.locator('[data-a=pick]').first;X.click();X.click();w(250);tx=pg.locator('.meet[data-m]',has_text='סושי').inner_text();assert 'הצבעה על מקום: 1 הצעות' in tx and '1 קולות, מוביל' in tx,tx
     # duplicate keeps gear without the claims
     KK=pg.locator('.meet',has_text='על האש');KK.locator('.mh').click() if KK.locator('.mh').count() else None;KK.locator('[data-a=again]').click();assert pg.input_value('#md')=='2027-02-11' and pg.input_value('#mt')=='על האש';pg.click('#meetf .go');w(150)
     g=pg.evaluate("()=>Object.values(ST).filter(v=>v.title==='על האש'&&v.date==='2027-02-11')[0].gear");assert [v['t'] for v in g.values()]==['נלקח'] and all(not v['w'] for v in g.values()),g
