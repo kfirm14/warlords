@@ -22,5 +22,5 @@ Pages takes a minute or two to deploy.
 - `polls` holds open date votes; closing one writes `meets/{same id}` and deletes the poll. A poll with a `meet` field belongs to an existing event: closing it moves that event and resets answers to match the votes. `lodgeOn` turns on the lodging vote for any event type. `placeOn` opens a vote between the places in `spots`; closing it writes the winner to `place`. Statistics count past meetups by who marked "yes".
 - Existing data must keep loading after every change; add fields with defaults, do not rename them.
 - Shifts: morning 07-15, evening 15-23, night 23-07. A week with no `weeks` document means "not updated yet", not "free".
-- Look: black and blue only. Gear lists start empty; ready items are only suggestions.
+- Look: white ground with turquoise, dark teal text, and friendly blue, yellow and peach tiles; no pink. Marked shifts are red. The app opens on a home screen of four large tiles; the bottom tabs stay. Gear lists start empty; ready items are only suggestions.
 - Escape every value from the database with `esc()`.

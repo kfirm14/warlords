@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>אדוני המלחמות</title>
-<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-title" content="אדוני המלחמות"><meta name="theme-color" content="#1443b8">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-title" content="אדוני המלחמות"><meta name="theme-color" content="#62dad1">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Secular+One&display=swap">
 <style>
-:root{color-scheme:dark;--sun:#a9d4ff;--sky:linear-gradient(200deg,#2a6bff,#1443b8 55%,#0c2461);--night:#05070c;--bg:#0a0d14;--ink:#eef4ff;--soft:#a3b5d1;--line:#283750;--pale:#141d2e;--hot:#4a95ff;--onhot:#04101f}
+:root{color-scheme:light;--sun:#ffd166;--sky:linear-gradient(200deg,#93ebe3,#62dad1 55%,#43cbc0);--night:#0d3b40;--bg:#fff;--ink:#0d3b40;--soft:#46666b;--line:#c9e4e1;--pale:#e4f7f5;--hot:#0a7c76;--onhot:#fff;--warn:#ad4a06}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,Arial,sans-serif;overflow-x:clip;padding-bottom:160px}
 h1,h2,h3{font-family:"Secular One",Rubik,Arial,sans-serif;font-weight:400;line-height:1.1;margin:0}h2{font-size:30px}h3{font-size:22px}p{margin:0}
@@ -23,16 +23,16 @@ input,select,textarea{width:100%}input[type=checkbox]{width:22px;min-height:22px
 </head>
 <body>
 <style>
-header{background:var(--sky);color:#fff;padding-block:18px 52px;position:relative;overflow:hidden}header .w{position:relative;z-index:1}header>svg{position:absolute;inset:auto 0 -1px;width:100%;height:58px}#mebtn .f{--s:54px}
+header{background:var(--sky);color:var(--ink);padding-block:18px 52px;position:relative;overflow:hidden}header .w{position:relative;z-index:1}header>svg{position:absolute;inset:auto 0 -1px;width:100%;height:58px}#mebtn .f{--s:54px}
 header .w{display:flex;justify-content:space-between;align-items:center;gap:12px}
-header h1{overflow-wrap:anywhere;font-size:clamp(30px,9vw,40px)}#mebtn{background:none;border:0;padding:0;color:inherit}
+#homeb{background:none;border:0;padding:0;color:inherit;font:inherit;text-align:start;gap:10px;line-height:1.1}#homeb svg{width:28px;flex:none}.athome #homeb svg,.guest #homeb svg,.setup #homeb svg{display:none}header h1{overflow-wrap:anywhere;font-size:clamp(30px,9vw,40px)}#mebtn{background:none;border:0;padding:0;color:inherit}
 .f{--s:44px;width:var(--s);height:var(--s);flex:none;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px #0006;background:var(--c,#999);color:#17130a;display:inline-grid;place-items:center;font:calc(var(--s)*.42)/1 "Secular One",Arial,sans-serif;position:relative;background-size:cover;background-position:center}
 .f.busy{filter:grayscale(1);opacity:.35}.f.unk{opacity:.55;border-style:dashed;border-color:var(--soft)}
 .f i{position:absolute;bottom:-5px;left:-7px;background:var(--hot);color:var(--onhot);font:700 12px/18px Rubik,Arial;padding:0 5px;border-radius:9px}
 #note{background:var(--pale);padding:12px 0}
 main{padding-block:22px}
 </style>
-<header><svg viewBox="0 0 400 58" preserveAspectRatio="none" aria-hidden="true"><path fill="#1746b8" d="M0 30C60 6 110 8 170 26S310 40 400 10V58H0z"/><path fill="#0d2a70" d="M0 44C70 40 120 20 200 30S330 52 400 30V58H0z"/><path style="fill:var(--bg)" d="M0 52C90 58 150 42 230 46S350 58 400 48V58H0z"/></svg><div class="w"><h1 id="appname">אדוני המלחמות</h1><button id="mebtn" data-a="editme" aria-label="הפרופיל שלי"></button></div></header>
+<header><svg viewBox="0 0 400 58" preserveAspectRatio="none" aria-hidden="true"><path fill="#3cc4b9" d="M0 30C60 6 110 8 170 26S310 40 400 10V58H0z"/><path fill="#189d94" d="M0 44C70 40 120 20 200 30S330 52 400 30V58H0z"/><path style="fill:var(--bg)" d="M0 52C90 58 150 42 230 46S350 58 400 48V58H0z"/></svg><div class="w"><h1><button id="homeb" data-a="home" aria-label="למסך הבית"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 11.5L12 4l9 7.5M5.5 10v10h13V10M10 20v-6h4v6"/></svg><span id="appname">אדוני המלחמות</span></button></h1><button id="mebtn" data-a="editme" aria-label="הפרופיל שלי"></button></div></header>
 <style>.setup main,.setup #note,.setup nav,.setup #fab,.setup #mebtn,body:not(.setup) #setup{display:none!important}#setup{padding-block:22px;display:grid;gap:16px}#host{display:grid;gap:16px}#setup ol{margin:0;padding-inline-start:22px;display:grid;gap:8px}#setup pre{direction:ltr;text-align:left;background:var(--pale);padding:12px;border-radius:12px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}#setup a:not(.btn){color:var(--hot)}#setup bdi{font-weight:700}</style>
 <style>#newc{display:none}.start #newc{display:grid;gap:16px;padding-block:26px}.start #setup{display:none!important}</style>
 <section id="newc" class="w"><h2>פותחים קהילה לחבורה שלכם</h2><p>מסמנים משמרות, רואים מי פנוי, וסוגרים מפגשים וטיולים. בלי הרשמה ובלי להתקין כלום.</p><form id="newcf" style="display:grid;gap:12px"><label>איך קוראים לחבורה?<input id="newcn" maxlength="30" required></label><button id="newcb" class="go">לפתוח קהילה</button></form><p id="newcr" role="status"></p><p class="soft">הקהילה נפרדת ופרטית: רק מי שתשלחו לו את הקישור שלה יכול להיכנס. המידע נשמר במסד הנתונים של מי שהקים את האתר.</p></section>
@@ -53,12 +53,18 @@ main{padding-block:22px}
 
 <style>
 .sn{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--pale);border-radius:16px;padding:12px 14px;margin-top:10px}.sn b{font:20px/1.2 "Secular One",Arial}.sn i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--t);border:2px solid #fff;margin-inline-end:8px}
-#best{background:var(--sky);color:#fff;border-radius:20px;padding:20px;margin-block:16px;display:grid;gap:12px}
+#best{background:var(--sky);color:var(--ink);border-radius:20px;padding:20px;margin-block:16px;display:grid;gap:12px}
 #best b{font:46px/1 "Secular One",Rubik,Arial}#best .go{background:var(--night);color:#fff;border-color:#fff;justify-self:start}
 .day{width:100%;display:grid;grid-template-columns:78px minmax(0,1fr) 54px;gap:10px;text-align:start;border:0;border-bottom:1.5px solid var(--line);border-radius:0;padding:12px 0;align-items:center}
 .day .f{--s:32px;border-width:2px}.day .row{gap:5px}.day strong{font:24px/1 "Secular One",Arial;text-align:end}.day small{display:block;color:var(--soft);font-size:14px}
 .times{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 </style>
+<style>
+#tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}#tiles button{flex-direction:column;align-items:flex-start;justify-content:space-between;gap:12px;text-align:start;min-height:max(190px,calc((100dvh - 268px)/2));padding:18px 16px;border-radius:24px;border:0;color:#fff;background:var(--t);font-weight:400}
+#tiles svg{width:52px;height:52px}#tiles b{display:block;font:clamp(23px,6.8vw,32px)/1.1 "Secular One",Arial}#tiles small{display:block;font-size:15px;line-height:1.35;margin-top:6px}#tiles .call{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(min-width:760px){#tiles button{min-height:230px;padding:26px}}
+</style>
+<section id="t-home" hidden><div id="tiles"></div></section>
 <section id="t-free" hidden><div id="cal"><h2 style="font-size:24px">המשמרות שלי</h2>
 <div class="wk"><button data-a="wk" data-v="-7">הקודם</button><b id="wklabel"></b><button data-a="wk" data-v="7">הבא</button></div>
 <p class="soft" style="margin-bottom:12px">לוחצים על משמרת לסימון או ביטול. מה שלא מסומן נחשב פנוי.</p><div id="grid"></div>
@@ -70,7 +76,7 @@ main{padding-block:22px}
 <style>
 .meet{border:2px solid var(--t,var(--ink));border-radius:20px;overflow:hidden;margin-top:18px}.meet>div{padding:16px;display:grid;gap:14px}.meet .top{background:var(--t,var(--sun));color:#fff;gap:4px}
 .meet .mh{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;text-align:start;border:0;border-radius:0;padding:14px 16px;background:var(--t);color:#fff;font-weight:400}.mh b{font:24px/1.15 "Secular One",Arial;display:block}.mh svg,.mt svg{width:22px;flex:none}.meet .mt{background:none;border:0;color:inherit;padding:0;display:flex;justify-content:space-between;width:100%;text-align:start;font:28px/1.15 "Secular One",Arial}.mt svg{transform:rotate(180deg)}.ans{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ans button{padding:8px 4px}
-.chk{display:flex;gap:10px;align-items:center;min-height:44px}.car{background:var(--pale);border-radius:14px;padding:12px;display:grid;gap:10px}.warn{color:var(--hot);font-weight:500}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px}.car{background:var(--pale);border-radius:14px;padding:12px;display:grid;gap:10px}.warn{color:var(--warn);font-weight:500}
 .sec{border-top:1.5px solid var(--line);padding-top:12px}.sec summary{font:20px/1.3 "Secular One",Arial;cursor:pointer;min-height:36px}.sec>div{display:grid;gap:2px;margin-top:6px}
 .it{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;border-bottom:1px solid var(--line);padding-block:6px}.it .f{--s:28px;border-width:2px;font-size:12px}.it button{padding:6px 10px;font-size:15px}.sug button{min-height:38px;padding:4px 12px;font-size:15px}.st{display:flex;align-items:center;gap:8px}.st button{width:44px;font-size:20px!important}.x{border:0!important;color:var(--soft)}.sec>div>.row{margin-top:10px}
 .empty{background:var(--pale);border-radius:20px;padding:28px 20px;margin-top:18px}
@@ -79,7 +85,7 @@ main{padding-block:22px}
 
 <style>
 .wk{display:flex;justify-content:space-between;align-items:center;margin-block:14px}#grid{display:grid;grid-template-columns:56px repeat(4,minmax(0,1fr));gap:4px;align-items:center}#cal .wk{margin-block:8px}#cal .wk button,#mine button{min-height:38px;padding:4px 12px;font-size:15px}#grid span{text-align:center;line-height:1.2}#grid button{font-size:15px}#grid .all{background:none;border-color:var(--line);font-size:14px}#grid .all[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}#grid small{display:block;font-size:13px;color:var(--soft)}#grid .dy{text-align:start;font-size:14px;line-height:1.1}#grid .dy small{font-size:13px}#grid button{min-height:36px;padding:2px;border-radius:9px;background:var(--pale);border-color:transparent}#grid .now{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
-#grid [aria-pressed=true]{font-weight:700}#grid [data-k="0"][aria-pressed=true]{background:var(--sun);color:#04101f}#grid [data-k="1"][aria-pressed=true]{background:#4a95ff;color:#04101f}#grid [data-k="2"][aria-pressed=true]{background:#1b3f96;color:#fff}
+#grid [data-k][aria-pressed=true]{background:#d8383e;color:#fff;border-color:#d8383e;font-weight:700}#grid .all[aria-pressed=true]{background:#a3242b;color:#fff;border-color:#a3242b;font-weight:700}
 .sh{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid var(--line);padding-block:8px;gap:8px}
 </style>
 
@@ -89,8 +95,8 @@ main{padding-block:22px}
 </style>
 <style>
 .f .cr{position:absolute;width:52%;top:-27%;inset-inline-start:24%;transform:rotate(-8deg);overflow:visible}.f .wh{position:absolute;width:42%;bottom:-10%;right:-14%;background:var(--bg);border-radius:50%}.day .f svg,.it .f svg,.sn .f svg{display:none}
-#aw{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px;margin-top:16px}.aw{background:var(--pale);border-radius:20px;padding:18px 12px;display:grid;justify-items:center;align-content:start;gap:6px;text-align:center}.aw h3{font-size:20px}.aw .f{--s:62px}.aw .n{font:34px/1 "Secular One",Arial;color:var(--sun)}.aw .row{justify-content:center;min-height:74px;padding-top:10px}
-#sumw{background:var(--sky);color:#fff;border-radius:20px;padding:20px;margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}#sumw b{font:40px/1 "Secular One",Arial;display:block}
+#aw{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px;margin-top:16px}.aw{background:var(--pale);border-radius:20px;padding:18px 12px;display:grid;justify-items:center;align-content:start;gap:6px;text-align:center}.aw h3{font-size:20px}.aw .f{--s:62px}.aw .n{font:34px/1 "Secular One",Arial;color:var(--hot)}.aw .row{justify-content:center;min-height:74px;padding-top:10px}
+#sumw{background:var(--sky);color:var(--ink);border-radius:20px;padding:20px;margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}#sumw b{font:40px/1 "Secular One",Arial;display:block}
 .br{display:grid;grid-template-columns:44px minmax(0,1fr) 34px;gap:12px;align-items:center;padding-block:8px}.br div{height:26px;border-radius:8px;background:var(--pale);overflow:hidden}.br div i{display:block;height:100%;background:var(--hot);border-radius:8px}.br strong{font:22px/1 "Secular One",Arial;text-align:end}
 .op{border:1.5px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:8px}.op.lead{border-color:var(--hot)}.op .f{--s:32px;border-width:2px}.op .hd button{white-space:nowrap;flex:none}.op .hd{display:flex;justify-content:space-between;gap:10px;align-items:center}
 </style>
@@ -108,7 +114,7 @@ dialog{border:0;border-radius:22px;background:var(--bg);color:var(--ink);width:m
 #fab{position:fixed;left:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));width:64px;height:64px;border-radius:50%;padding:0;box-shadow:0 4px 14px #0007}#fab svg{width:30px}
 #types{display:grid;grid-template-columns:1fr 1fr;gap:10px}#types button{flex-direction:column;align-items:flex-start;text-align:start;padding:14px;gap:2px;border-radius:16px;justify-content:start}#types b{font:20px/1.2 "Secular One",Arial}#types button{background:var(--t);color:#fff;border-color:transparent}#types small{color:inherit;font-weight:400;font-size:14px}
 </style><button id="fab" class="go" data-a="newmeet" aria-label="ליזום מפגש או טיול" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button>
-<nav id="nav" hidden><div class="w"><button data-a="tab" data-v="free">ראשי</button><button data-a="tab" data-v="meet">מפגשים</button><button data-a="tab" data-v="stats">סטטיסטיקה</button><button data-a="tab" data-v="crew">החבר'ה</button></div></nav>
+<nav id="nav" hidden><div class="w"><button data-a="tab" data-v="free">משמרות</button><button data-a="tab" data-v="meet">מפגשים</button><button data-a="tab" data-v="stats">סטטיסטיקה</button><button data-a="tab" data-v="crew">החבר'ה</button></div></nav>
 
 <dialog id="d-now"><div id="nowbox"></div></dialog>
 <dialog id="d-day"><div id="daybox"></div></dialog>
@@ -1509,17 +1515,17 @@ re2js/build/index.js:
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const DN=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'],COL=['#8cc4ff','#5fd0e6','#b5c7ff','#7fe0d4','#c9d9ee','#6ba8ff','#9be3ff','#a7b8d8','#74c7c0','#d7e6ff'];
+const DN=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'],COL=['#8cc4ff','#7fe0c3','#ffd166','#ffb38a','#b9c4ff','#9be3a8','#6fd6e8','#f3d9a4','#a9d4ff','#d3e08a'];
 const G=['ציוד','רכבים','מסלול','לינה'],TY={
-putzi:{c:'#1d5fe0',n:'פוצי',d:'כדורגל, נהגים',s:1,g:['כדור','סימון','בירות','צידנית']},
-bbq:{c:'#0f3f9c',n:'על האש',d:'אוכל, ציוד, רכב',g:['בשר','פחמים ומצת','מנגל ונפנף','סלטים וחומוס','פיתות','שתייה וקרח','כלים חד פעמיים','מלקחיים וסכין חיתוך','תבלינים ורטבים','כיסאות ושולחן','רמקול']},
-pub:{c:'#3b5580',n:'פאב או מסעדה',d:'מקום ורכב',g:['הזמנת מקום']},
-home:{c:'#4a5bd0',n:'ערב בבית',d:'מי מארח ומה מביאים',g:['שתייה וקרח','נשנושים','אוכל או משלוח','משחקים','קינוח','רמקול']},
-jeep:{c:'#0e6a99',n:"טיול ג'יפים",d:'ציוד, נהגים, מסלול, לינה',m:1,r:1,l:1,s:1,g:['בדיקת תחזית, שיטפונות ושטחי אש','רצועת חילוץ ושאקלים','קומפרסור ומד לחץ אוויר',"ערכת תיקון פנצ'רים","גלגל רזרבי וג'ק","ג'ריקן מים",'ערכת עזרה ראשונה','מפות אופליין','מכשירי קשר','אוהלים','גזייה וכלי בישול','צידנית ואוכל'],p:['שק שינה ומזרן','פנס ראש']},
-camp:{c:'#0b6f80',n:'קמפינג',d:'ציוד, נהגים, מסלול, לינה',m:1,r:1,l:1,s:1,g:['אוהלים','גזייה וכלי בישול','צידנית ואוכל','תאורה','ערכת עזרה ראשונה','מחצלת וכיסאות'],p:['שק שינה ומזרן','פנס ראש']},
-hike:{c:'#2a72b0',n:'טיול יום',d:'מסלול, ציוד, נהגים',r:1,s:1,g:['מפת מסלול','ערכת עזרה ראשונה','פק"ל קפה','אוכל לצהריים','מחצלת'],p:['נעלי הליכה']},
-vac:{c:'#1a5c78',n:'צימר או נופש',d:'לינה עם הצבעה, נהגים',m:1,r:1,l:1,s:1,g:['קניות ואוכל','שתייה וקרח','בשר ופחמים','קפה ותה','נשנושים','רמקול','משחקים'],p:['בגד ים ומגבת']},
-other:{c:'#3a4557',n:'משהו אחר',d:'נהגים ורשימה ריקה',m:1,s:1,g:[]}};
+putzi:{c:'#1b8049',n:'פוצי',d:'כדורגל, נהגים',s:1,g:['כדור','סימון','בירות','צידנית']},
+bbq:{c:'#b34f1c',n:'על האש',d:'אוכל, ציוד, רכב',g:['בשר','פחמים ומצת','מנגל ונפנף','סלטים וחומוס','פיתות','שתייה וקרח','כלים חד פעמיים','מלקחיים וסכין חיתוך','תבלינים ורטבים','כיסאות ושולחן','רמקול']},
+pub:{c:'#8c6212',n:'פאב או מסעדה',d:'מקום ורכב',g:['הזמנת מקום']},
+home:{c:'#4164c6',n:'ערב בבית',d:'מי מארח ומה מביאים',g:['שתייה וקרח','נשנושים','אוכל או משלוח','משחקים','קינוח','רמקול']},
+jeep:{c:'#87653a',n:"טיול ג'יפים",d:'ציוד, נהגים, מסלול, לינה',m:1,r:1,l:1,s:1,g:['בדיקת תחזית, שיטפונות ושטחי אש','רצועת חילוץ ושאקלים','קומפרסור ומד לחץ אוויר',"ערכת תיקון פנצ'רים","גלגל רזרבי וג'ק","ג'ריקן מים",'ערכת עזרה ראשונה','מפות אופליין','מכשירי קשר','אוהלים','גזייה וכלי בישול','צידנית ואוכל'],p:['שק שינה ומזרן','פנס ראש']},
+camp:{c:'#0c7d70',n:'קמפינג',d:'ציוד, נהגים, מסלול, לינה',m:1,r:1,l:1,s:1,g:['אוהלים','גזייה וכלי בישול','צידנית ואוכל','תאורה','ערכת עזרה ראשונה','מחצלת וכיסאות'],p:['שק שינה ומזרן','פנס ראש']},
+hike:{c:'#1c78b0',n:'טיול יום',d:'מסלול, ציוד, נהגים',r:1,s:1,g:['מפת מסלול','ערכת עזרה ראשונה','פק"ל קפה','אוכל לצהריים','מחצלת'],p:['נעלי הליכה']},
+vac:{c:'#0d7890',n:'צימר או נופש',d:'לינה עם הצבעה, נהגים',m:1,r:1,l:1,s:1,g:['קניות ואוכל','שתייה וקרח','בשר ופחמים','קפה ותה','נשנושים','רמקול','משחקים'],p:['בגד ים ומגבת']},
+other:{c:'#50638a',n:'משהו אחר',d:'נהגים ורשימה ריקה',m:1,s:1,g:[]}};
 const p2=n=>String(n).padStart(2,'0'),ds=n=>new Date(n*864e5).toISOString().slice(0,10),dn=s=>Math.round(Date.parse(s+'T00:00:00Z')/864e5);
 const today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5},now=()=>{const d=new Date();return today()*1440+d.getHours()*60+d.getMinutes()};
 const dow=n=>(n+4)%7,wkOf=n=>n-dow(n),dm=n=>{const [,m,d]=ds(n).split('-');return +d+'.'+ +m},mins=t=>{const [h,m]=String(t).split(':');return h*60+ +m};
@@ -1542,11 +1548,11 @@ const when=x=>{const n=dn(x.date),k=x.date2&&x.date2>x.date?dn(x.date2):0;return
 const uidn=()=>Math.random().toString(36).slice(2,10),items=o=>Object.entries(o||{}).filter(([,v])=>v&&!v.x&&!(v.o<100&&v.q===undefined&&!v.n&&!Object.keys(v.w||{}).length)).map(([id,v])=>({...v,id})).sort((a,b)=>(a.o||0)-(b.o||0));
 const avail=x=>{const w=mspan(x),c={free:[],busy:[],unk:[]};for(const m of S.members){let k=1;for(let n=wkOf(dn(x.date));n<=dn(x.date2||x.date);n+=7)if(!weekDoc(m.id,n))k=0;c[hits(m.id,w).length?'busy':k?'free':'unk'].push(m)}return c};
 const S={members:[],weeks:[],meets:[],rsvps:[],polls:[]},live={};
-let db,assets,uid=null,canW=true,tab='free',week=wkOf(today()),fresh=false,editMeet=null,mType='other',addTo=null,editItem=null,routeId=null,joinId=null,wantDay=0,editMem=null,photo=null,carMeet=null,cands=[],q=Promise.resolve(),timer,tt;
+let db,assets,uid=null,canW=true,tab='home',week=wkOf(today()),fresh=false,editMeet=null,mType='other',addTo=null,editItem=null,routeId=null,joinId=null,wantDay=0,editMem=null,photo=null,carMeet=null,cands=[],q=Promise.resolve(),timer,tt;
 const PRE=[['ערב','19:00','23:00'],['צהריים','12:00','17:00'],['בוקר','08:00','12:00'],['כל היום','09:00','23:00']];
 
 const me=()=>uid&&S.members.find(m=>m.uid===uid),mem=id=>S.members.find(m=>m.id===id)||SITE.guests.find(m=>m.id===id),allM=()=>S.members.concat(SITE.guests);
-const CR='<svg class="cr" viewBox="0 0 24 18" aria-hidden="true"><path d="M2 16L1 4l6 5 5-8 5 8 6-5-1 12z" fill="#a9d4ff" stroke="#05070c" stroke-width="1.6" stroke-linejoin="round"/></svg>',WH='<svg class="wh" viewBox="0 0 24 24" fill="none" stroke="#a9d4ff" stroke-width="2.6" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M4 11h6M14 11h6M12 14v6"/></svg>';
+const CR='<svg class="cr" viewBox="0 0 24 18" aria-hidden="true"><path d="M2 16L1 4l6 5 5-8 5 8 6-5-1 12z" fill="#ffc53d" stroke="#0d3b40" stroke-width="1.6" stroke-linejoin="round"/></svg>',WH='<svg class="wh" viewBox="0 0 24 24" fill="none" stroke="#a86f00" stroke-width="2.6" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M4 11h6M14 11h6M12 14v6"/></svg>';
 let king=new Set(),wheel=new Set();
 const face=(m,c='',x='')=>{x+=(king.has(m.id)?CR:'')+(wheel.has(m.id)?WH:'');const i=S.members.indexOf(m),u=SITE.photos[m.photo],ph=u?`background-image:url('${u}')`:'';return `<span class="f ${c}" style="--c:${COL[Math.max(i,0)%10]};${ph}" role="img" aria-label="${esc(m.name)}" title="${esc(m.name)}">${ph?'':esc([...(m.name||'?')][0])}${x}</span>`};
 const weekDoc=(m,w)=>S.weeks.find(x=>x.m===m&&x.week===ds(w));
@@ -1559,12 +1565,21 @@ const ready=k=>live[k]||(toast('עוד רגע, הנתונים נטענים.'),fa
 function render(){
   if(!live.any)return;
   crowns();const m=me();$('mebtn').innerHTML=m?face(m,'',m.photo?'':'<i>+</i>'):'';if(m&&fresh){fresh=false;if(!m.photo&&assets){openMem(m);$('ph').textContent='ברוכים הבאים! נשאר לבחור תמונה'}}
-  $('join').hidden=!!m||!uid;$('nav').hidden=!m&&!!uid;$('fab').hidden=!m||!canW;$('gst').hidden=!SITE.guest;$('ghome').hidden=!SITE.hasHome;if(SITE.guest){tab='meet';const x=S.meets[0];$('gtxt').textContent=x?'הקישור הזה פותח רק את האירוע הזה.':'האירוע הזה כבר לא קיים.';if(!x){$('join').hidden=true;for(const t of['free','meet','stats','crew'])$('t-'+t).hidden=true;return}if(x){openM.add(x.id);if(gname!==x.title)setName(x.title)}}else if(SITE.openMeet&&m){const v=SITE.openMeet;SITE.openMeet='';if(S.meets.some(x=>x.id===v))return showM(v)}
-  for(const t of['free','meet','stats','crew'])$('t-'+t).hidden=(!m&&!!uid)||tab!==t;
+  $('join').hidden=!!m||!uid;$('nav').hidden=!m&&!!uid;$('fab').hidden=!m||!canW||tab==='home';document.body.classList.toggle('athome',tab==='home');$('gst').hidden=!SITE.guest;$('ghome').hidden=!SITE.hasHome;if(SITE.guest){tab='meet';const x=S.meets[0];$('gtxt').textContent=x?'הקישור הזה פותח רק את האירוע הזה.':'האירוע הזה כבר לא קיים.';if(!x){$('join').hidden=true;for(const t of['home','free','meet','stats','crew'])$('t-'+t).hidden=true;return}if(x){openM.add(x.id);if(gname!==x.title)setName(x.title)}}else if(SITE.openMeet&&m){const v=SITE.openMeet;SITE.openMeet='';if(S.meets.some(x=>x.id===v))return showM(v)}
+  for(const t of['home','free','meet','stats','crew'])$('t-'+t).hidden=(!m&&!!uid)||tab!==t;
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===tab));
   if(!m&&uid){const fr=SITE.guest?S.members.filter(x=>!x.c):S.members;$('joinp').textContent=fr.length?SITE.guest?`הוזמנתם ל${S.meets[0]?.title||'אירוע'}. כתבו שם, או בחרו את עצמכם אם כבר נרשמתם.`:'בחרו את עצמכם מהרשימה, או הוסיפו שם חדש.':SITE.guest?`הוזמנתם ל${S.meets[0]?.title||'אירוע'}. כתבו שם כדי להירשם.`:'הוסיפו את השם שלכם ומתחילים.';$('joinlist').innerHTML=fr.map(x=>`<button data-a="claim" data-v="${esc(x.id)}">${face(x)} ${esc(x.name)}</button>`).join('');return}
-  ({free:()=>{rMine();rSoon();rFree();rLate()},meet:()=>{rPolls();rMeet()},stats:rStats,crew:rCrew})[tab]();if($('d-join').open)drawJoin();if($('d-add').open)drawASug();askCal();
+  ({home:rHome,free:()=>{rMine();rSoon();rFree();rLate()},meet:()=>{rPolls();rMeet()},stats:rStats,crew:rCrew})[tab]();if($('d-join').open)drawJoin();if($('d-add').open)drawASug();askCal();
 }
+const IC={free:'<rect x="6" y="10" width="36" height="32" rx="5"/><path d="M6 19h36M15 5v9M33 5v9M14 27h6M28 27h6M14 34h6"/>',meet:'<circle cx="17" cy="16" r="7"/><circle cx="34" cy="19" r="5.5"/><path d="M4 41c0-9 5-14 13-14s13 5 13 14M32 30c7 0 12 4 12 11"/>',stats:'<path d="M14 7h20v11a10 10 0 0 1-20 0zM14 11H6c0 7 3 10 8 11M34 11h8c0 7-3 10-8 11M24 28v8M15 42h18M19 42c0-4 2-6 5-6s5 2 5 6"/>',crew:'<circle cx="24" cy="24" r="19"/><path d="M15 28c2 5 5 7 9 7s7-2 9-7M17 18v2M31 18v2"/>'};
+function rHome(){const m=me(),t=today(),n=wkOf(t),up=S.meets.filter(x=>mspan(x)[1]>now()).sort((a,b)=>mspan(a)[0]-mspan(b)[0]),nx1=up[0],
+  open=m?S.polls.filter(p=>!voted(p,m)).length:0,ans=m?up.filter(x=>!S.rsvps.some(r=>r.meet===x.id&&r.m===m.id)).length:0,call=x=>`<small class="call">${x}</small>`,
+  now1=m&&weekDoc(m.id,n),nxt=m&&weekDoc(m.id,n+7),done=past().length;
+  const T=[['free','משמרות','#2f72e4','<small>מי פנוי ומתי</small>'+(!now1?call('עוד לא סימנת השבוע'):!nxt&&dow(t)>2?call('חסר השבוע הבא'):'<small>השבוע שלך מעודכן</small>')],
+   ['meet','מפגשים','#43cbc0',(nx1?`<small>הבא: ${esc(nx1.title)}, ${when(nx1)}</small>`:'<small>אין מפגש באופק</small>')+(open?call(open===1?'הצבעה אחת מחכה לך':open+' הצבעות מחכות לך'):ans?call(ans===1?'מפגש אחד מחכה לתשובה':ans+' מפגשים מחכים לתשובה'):'')],
+   ['stats','סטטיסטיקה','#ffd166',`<small>תארים ושיאים</small><small>${done===1?'מפגש אחד עד היום':done?done+' מפגשים עד היום':'מתחילים אחרי המפגש הראשון'}</small>`],
+   ['crew',"החבר'ה",'#ffb38a',`<small>${S.members.length} חברים</small><small>פרופיל, הזמנות וקהילות</small>`]];
+  $('tiles').innerHTML=T.map(([k,n,c,x])=>`<button data-a="tab" data-v="${k}" style="--t:${c}${c==='#2f72e4'?'':';color:#0d3b40'}"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg><span><b>${n}</b>${x}</span></button>`).join('')}
 function rFree(){
   const a=$('wa').value||'19:00',b=$('wb').value||'23:00',t=today();
   $('presets').innerHTML=PRE.map((p,i)=>`<button data-a="pre" data-v="${i}" aria-pressed="${p[1]===a&&p[2]===b}">${p[0]}</button>`).join('');
@@ -1748,6 +1763,7 @@ const A={
   addspot:()=>{if(!addSpot())$('msp').focus()},delspot:v=>{const g=spotL.splice(v,1)[0];if(g?.id)spotX.push(g.id);drawSpots()},
   pickspot:(v,b)=>sure(b,()=>run(async()=>{const x=S.meets.find(z=>z.id===v),g=x?.spots?.[b.dataset.i];if(!g)return;const has=items(x.stops).some(z=>z.u===g.u);await db.doc('meets/'+v).update({place:g.t,placeOn:false,...(g.u&&gm(g.u)&&!has?{stops:{[uidn()]:{t:g.t,u:g.u,k:'',o:Date.now(),w:{}}}}:{})});toast('נסגר: '+g.t)})),
   spotvote:v=>{openMeet(S.meets.find(x=>x.id===v));setSpot(true);$('msbox').scrollIntoView({block:'center'})},
+  home:()=>{if(me()&&!SITE.guest)A.tab('home')},
   revote:v=>{openMeet(S.meets.find(x=>x.id===v));setPoll(true);$('mpw').scrollIntoView({block:'center'})},
   stp:v=>{stP=v;render()},again:v=>{const x=S.meets.find(z=>z.id===v);if(x)again(x)},gopoll:goPoll,
   nowfree:()=>{nowBox();$('d-now').showModal()},
@@ -1843,7 +1859,7 @@ hot?.ready?hot.ready(start):start(hot?.data);
 </script>
 <script>
 // pick up a new version by itself: compare with version.txt, refresh the saved copy, reload once
-{const V='26416f7e955d';let busy=false;const check=async()=>{if(busy||document.hidden||document.querySelector('dialog[open]'))return;busy=true;try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'}),n=r.ok?(await r.text()).trim():V;if(/^[0-9a-f]{12}$/.test(n)&&n!==V&&sessionStorage.getItem('upd')!==n){sessionStorage.setItem('upd',n);await fetch(location.pathname+location.search,{cache:'reload'});if(!document.querySelector('dialog[open]'))location.reload()}}catch{}busy=false};
+{const V='7fa04ebff20e';let busy=false;const check=async()=>{if(busy||document.hidden||document.querySelector('dialog[open]'))return;busy=true;try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'}),n=r.ok?(await r.text()).trim():V;if(/^[0-9a-f]{12}$/.test(n)&&n!==V&&sessionStorage.getItem('upd')!==n){sessionStorage.setItem('upd',n);await fetch(location.pathname+location.search,{cache:'reload'});if(!document.querySelector('dialog[open]'))location.reload()}}catch{}busy=false};
 check();document.addEventListener('visibilitychange',check);setInterval(check,300000)}
 </script>
 </body>

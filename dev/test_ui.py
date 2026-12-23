@@ -21,6 +21,7 @@ with sync_playwright() as p:
     pg.add_init_script(mock);pg.goto('file://'+os.path.abspath('w/m.html'),wait_until='domcontentloaded');w=lambda n=70:pg.wait_for_timeout(n)
     pg.fill('#joinname','רון');pg.click('#joinf button');pg.wait_for_selector('#d-mem[open]');pg.click('#d-mem [data-a=close]')
     pg.evaluate("()=>{for(let i=0;i<6;i++)ST['members/m'+i]={name:'חבר'+i,uid:'z'+i,at:i};FIRE()}");w()
+    assert pg.locator('#tiles button').count()==4 and not pg.is_visible('#fab') and '7 חברים' in pg.inner_text('#tiles') and 'עוד לא סימנת' in pg.inner_text('#tiles');pg.screenshot(path='hm.png');pg.click('#tiles [data-v=meet]');assert pg.is_visible('#fab') and not pg.is_visible('#tiles');pg.click('#homeb');assert pg.is_visible('#tiles');pg.click('#tiles [data-v=free]');assert pg.is_visible('#grid')
     # create: no gear by default, suggestions opt-in, maps link from the form
     pg.click('#fab');pg.click('#types [data-v=jeep]');assert 'מטען' not in pg.inner_text('#msug') and 'ארנק' not in pg.inner_text('#msug')
     pg.fill('#md','2027-01-15');pg.locator('#md').dispatch_event('change');pg.fill('#mp','ערבה');pg.click('#msug button >> nth=1');pg.fill('#mr','https://evil.test/maps');pg.click('#meetf .go');w();assert pg.is_visible('#d-meet') and pg.is_visible('#toast');pg.screenshot(path='f.png')
@@ -120,4 +121,5 @@ with sync_playwright() as p:
     assert pg.locator('#crew,.br .f').first and pg.locator('.br .cr').count()==1 and pg.locator('.br .wh').count()==1
     pg.evaluate('scrollTo(0,0)');pg.screenshot(path='s1.png',full_page=True);pg.click('[data-a=stp][data-v=year]');assert '3' in pg.inner_text('#sumw')
     pg.click('nav [data-v=crew]');pg.click('[data-a=starter]');assert '#start' in U(pg.get_attribute('#stwa','href'));pg.click('#d-start [data-a=close]')
+    pg.click('#homeb');w();pg.evaluate('scrollTo(0,0)');pg.screenshot(path='hm2.png');pg.set_viewport_size({'width':1200,'height':800});pg.screenshot(path='hm3.png');pg.set_viewport_size({'width':360,'height':640});assert pg.evaluate('document.documentElement.scrollWidth')<=360;pg.set_viewport_size({'width':390,'height':844})
     print('ok',pg.evaluate('document.documentElement.scrollWidth'),E);b.close()

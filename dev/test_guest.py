@@ -34,7 +34,7 @@ with sync_playwright() as p:
     c1,A=person();c2,G=person();w=lambda n=450:A.wait_for_timeout(n)
     def join(P,n):
         P.wait_for_selector('#joinname',state='visible');P.fill('#joinname',n);P.click('#joinf button');P.wait_for_selector('#d-mem[open]');P.click('#d-mem [data-a=close]')
-    A.goto(com,wait_until='domcontentloaded');join(A,'כפיר');w()
+    A.goto(com,wait_until='domcontentloaded');join(A,'כפיר');w();A.click('#tiles [data-v=meet]')
     DB[f'groups/{C}/members/m2']={'name':'סודי','uid':'zz','at':9};DB[f'groups/{C}/members/m3']={'name':'דני','uid':'yy','at':10,'partner':'פרטי'}
     A.click('#fab');A.click('#types [data-v=putzi]');A.fill('#md','2027-02-04');A.click('#msug button >> nth=0');A.click('#meetf .go');w()
     X=[k for k in DB if '/meets/' in k][0].split('/')[3];DB[f'groups/{C}/rsvps/{X}_m3']={'meet':X,'m':'m3','st':'yes','plus':True,'drive':True,'seats':4}
