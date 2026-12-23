@@ -81,6 +81,17 @@ with sync_playwright() as p:
     P.locator('details.sec').scroll_into_view_if_needed();pg.screenshot(path='l1.png')
     P.locator('[data-a=vote]').first.click();w();X=P.locator('[data-a=pick]').first;X.click();X.click();w(250);Z=pg.locator('.meet',has_text='צימר בצפון');tx=Z.inner_text();assert '1 קולות, מוביל' in tx and 'צימר ב' in tx,tx
     Z.locator('[data-a=take][data-k=lodge]').first.click();w();assert Z.inner_text().count('מוביל')==2;Z.locator('[data-a=rem][data-k=lodge]').first.click();Z.locator('[data-a=rem][data-k=lodge]').first.click();w();assert 'לינה: 1 הצעות' in Z.inner_text() and Z.locator('[data-a=take][data-k=lodge]').count()==1
+    # votes on an existing event: lodging for any type, and a date vote that moves the event
+    H=pg.locator('.meet[data-m]',has_text='בירה');H.locator('.mh').click() if H.locator('.mh').count() else None;assert 'לינה' not in H.inner_text()
+    H.locator('[data-a=editmeet]').click();pg.check('#mlodge');pg.click('#meetf .go');w(120);assert 'הצבעה על לינה: 0 הצעות' in H.inner_text()
+    eid=H.get_attribute('data-m');pg.evaluate("id=>{ST['rsvps/'+id+'_m4']={meet:id,m:'m4',st:'yes',drive:true,seats:2};FIRE()}",eid);w()
+    H.locator('[data-a=revote]').click();assert pg.is_visible('#mpbox') and pg.locator('#mopts .sh').count()==1;pg.screenshot(path='e1.png')
+    pg.fill('#md','2027-05-20');pg.click('[data-a=addopt]');pg.fill('#mt','בירה גדולה');pg.click('#meetf .go');w(150);H=pg.locator(f'.meet[data-m="{eid}"]')
+    assert '5.5' in H.inner_text() and 'יש הצבעה על תאריך חדש' in H.inner_text() and 'בירה גדולה' in H.inner_text() and H.locator('[data-a=revote]').count()==0 and 'לינה' not in P.inner_text()
+    H.locator('[data-a=editmeet]').click();assert not pg.is_visible('#mpw');pg.click('#meetf [data-a=close]')
+    P.locator('[data-a=vote]').nth(1).click();w();X=P.locator('[data-a=pick]').nth(1);X.click();X.click();w(300)
+    R=pg.evaluate("id=>Object.fromEntries(Object.values(ST).filter(v=>v.meet===id&&v.m).map(v=>[v.m,v]))",eid);assert pg.locator('[data-p]').count()==0 and '20.5' in H.inner_text() and R['m4']['st']=='maybe' and R['m4']['seats']==2 and [v['st'] for k,v in R.items() if k.startswith('x')]==['yes'],R
+    H.locator('[data-a=revote]').click();pg.fill('#md','2027-05-27');pg.click('[data-a=addopt]');pg.click('#meetf .go');w(120);D=H.locator('[data-a=delmeet]');D.click();D.click();w(200);assert pg.locator('[data-p]').count()==0 and H.count()==0
     # duplicate keeps gear without the claims
     KK=pg.locator('.meet',has_text='על האש');KK.locator('.mh').click() if KK.locator('.mh').count() else None;KK.locator('[data-a=again]').click();assert pg.input_value('#md')=='2027-02-11' and pg.input_value('#mt')=='על האש';pg.click('#meetf .go');w(150)
     g=pg.evaluate("()=>Object.values(ST).filter(v=>v.title==='על האש'&&v.date==='2027-02-11')[0].gear");assert [v['t'] for v in g.values()]==['נלקח'] and all(not v['w'] for v in g.values()),g
