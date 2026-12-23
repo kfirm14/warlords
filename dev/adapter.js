@@ -17,11 +17,14 @@ if(conf?.[3]){ // an event link: people who are already in its community go to t
   const r=roomMap()[conf[2]];
   if(r&&dec(r[0]||'')){ls.set('conf',r[0]);conf=dec(r[0]);openMeet=r[1];history.replaceState(null,'','#'+r[0])}
 }
+// a "start" link carries only the database address: whoever opens it creates a community of their own
+const startOf=h=>{try{const p=atob(h.replace(/-/g,'+').replace(/_/g,'/')).split('|');return p.length===3&&p[2]==='new'&&/^[a-z0-9-]{4,40}$/.test(p[0])&&/^[\w-]{20,60}$/.test(p[1])?p:null}catch{return null}};
+const start=conf?null:startOf(location.hash.slice(1));
 const guest=!!conf?.[3];
 if(conf&&!guest)ls.set('conf',location.hash.slice(1));
-else if(!conf&&(conf=dec(ls.get('conf')||'')))history.replaceState(null,'','#'+ls.get('conf'));
-window.SITE={rid,setUid:u=>conf&&ls.set(ukey(conf),u),photos:{},onPhotos:()=>{},link:h=>location.origin+location.pathname+'#'+(h||ls.get('conf')),guest,openMeet,hasHome:guest&&!!dec(ls.get('conf')||''),home:()=>window.SITE.go(ls.get('conf')),guests:[],onGuests:()=>{},name:DEF,onName:()=>{},rulesText:RULES,rulesUrl:()=>`https://console.firebase.google.com/project/${conf?.[0]}/firestore/rules`,comms:()=>list().map(c=>({...c,on:c.h===ls.get('conf')})),go:h=>{const c=dec(h||'');if(!c)return false;if(!c[3])ls.set('conf',h);history.replaceState(null,'','#'+h);location.reload();return true}};
-addEventListener('hashchange',()=>{if(dec(location.hash.slice(1)))location.reload()});
+else if(!conf&&!start&&(conf=dec(ls.get('conf')||'')))history.replaceState(null,'','#'+ls.get('conf'));
+window.SITE={rid,startLink:()=>location.origin+location.pathname+'#'+enc([conf[0],conf[1],'new']),setUid:u=>conf&&ls.set(ukey(conf),u),photos:{},onPhotos:()=>{},link:h=>location.origin+location.pathname+'#'+(h||ls.get('conf')),guest,openMeet,hasHome:guest&&!!dec(ls.get('conf')||''),home:()=>window.SITE.go(ls.get('conf')),guests:[],onGuests:()=>{},name:DEF,onName:()=>{},rulesText:RULES,rulesUrl:()=>`https://console.firebase.google.com/project/${conf?.[0]}/firestore/rules`,comms:()=>list().map(c=>({...c,on:c.h===ls.get('conf')})),go:h=>{const c=dec(h||'');if(!c)return false;if(!c[3])ls.set('conf',h);history.replaceState(null,'','#'+h);location.reload();return true}};
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(dec(h)||startOf(h))location.reload()});
 if(conf){
   const [,fs]=open(conf);
   const col=n=>collection(fs,'groups',conf[2],n),ref=p=>doc(fs,'groups',conf[2],...p.split('/'));
@@ -89,8 +92,11 @@ if(conf){
   window.claude={use:async n=>({db,user:{id:async()=>ls.get(ukey(conf)),can:async()=>true},assets:{upload:async b=>{const id=rid(16);await soon(setDoc(ref('photos/'+id),{d:await read(b)}));return{id}}}})[n]??null};
 }else{
   window.claude={use:()=>new Promise(()=>{})};
-  document.body.classList.add('setup');
+  document.body.classList.add('setup');if(start)document.body.classList.add('start');
   const $=i=>document.getElementById(i);
+  $('newcf').onsubmit=async e=>{e.preventDefault();const n=$('newcn').value.trim(),b=$('newcb');if(!n)return;b.disabled=true;$('newcr').textContent='פותח קהילה…';
+    try{const[,fs]=open(start),k=rid(32);await Promise.race([setDoc(doc(fs,'groups',k,'meta','info'),{name:n}),new Promise((_,j)=>setTimeout(()=>j({code:'timeout'}),12000))]);const h=enc([start[0],start[1],k]);keep(h,n);window.SITE.go(h)}
+    catch{b.disabled=false;$('newcr').textContent='לא הצלחתי לפתוח קהילה כרגע. בדקו שיש אינטרנט ונסו שוב.'}};
   let sec=ls.get('newsecret');if(!/^[a-z0-9]{32}$/.test(sec||'')){sec=rid(32);ls.set('newsecret',sec)}
   $('rules').textContent=RULES;
   const copy=async(id,b)=>{try{await navigator.clipboard.writeText($(id).textContent);b.textContent='הועתק'}catch{const r=document.createRange();r.selectNodeContents($(id));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='מסומן, עכשיו להעתיק'}};

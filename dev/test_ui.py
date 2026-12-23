@@ -11,7 +11,7 @@ window.ST=st;window.FIRE=fire;
 const db={collection:c=>col(c),doc:p=>({set:async d=>{st[p]=d;fire()},update:async d=>{if(!st[p])throw{code:'invalid_argument'};const mg=(a,b)=>{const o={...a};for(const k in b)o[k]=b[k]&&typeof b[k]=='object'&&!Array.isArray(b[k])?mg(o[k]||{},b[k]):b[k];return o};st[p]=mg(st[p],d);fire()},delete:async()=>{delete st[p];fire()}})};
 window.claude={use:async n=>({db,user:{id:async()=>'u1',can:async()=>true},assets:{upload:async()=>({id:'ph1'})}})[n]}})()'''
 mock+="""
-window.SITE={guest:false,guests:[],openMeet:'',onGuests(){},eventLink:async()=>'https://x.test/#ev',photos:{ph1:'data:image/jpeg;base64,AA=='},rid:()=>'r',setUid(){},onPhotos(){},link:h=>'https://x.test/#'+(h||'cur'),name:'אדוני המלחמות',onName(){},rulesText:'RULES',rulesUrl:()=>'https://console.firebase.google.com/x',list:[{h:'cur',n:'אדוני המלחמות',on:true}],comms(){return this.list},go(h){window.WENT=h;return !!h},
+window.SITE={startLink:()=>'https://x.test/#start',guest:false,guests:[],openMeet:'',onGuests(){},eventLink:async()=>'https://x.test/#ev',photos:{ph1:'data:image/jpeg;base64,AA=='},rid:()=>'r',setUid(){},onPhotos(){},link:h=>'https://x.test/#'+(h||'cur'),name:'אדוני המלחמות',onName(){},rulesText:'RULES',rulesUrl:()=>'https://console.firebase.google.com/x',list:[{h:'cur',n:'אדוני המלחמות',on:true}],comms(){return this.list},go(h){window.WENT=h;return !!h},
  rename:async n=>{SITE.onName(n)},create:async n=>{if(!window.RULESOK)throw{code:'permission-denied'};SITE.list.push({h:'new',n});return 'new'}};"""
 import os;os.makedirs('w',exist_ok=True)
 open('w/m.html','w',encoding='utf-8').write(src.replace('<!--ADAPTER-->',''))
@@ -63,4 +63,28 @@ with sync_playwright() as p:
     pg.evaluate('window.RULESOK=1');pg.click('#comf .go');w();assert pg.is_visible('#comdone') and '#new' in U(pg.get_attribute('#comwa','href')) and '"עבודה"' in U(pg.get_attribute('#comwa','href'));pg.click('[data-a=gocom]');assert pg.evaluate('WENT')=='new'
     pg.fill('#cjoin','https://x.test/#zzz');pg.click('#comj button');assert pg.evaluate('WENT')=='zzz';pg.click('#comf [data-a=close]')
     assert 'לעבור אל עבודה' in pg.inner_text('#coml');pg.click('[data-a=rencom]');pg.fill('#cname','החבורה');pg.click('#comf .go');w();assert pg.inner_text('#appname')=='החבורה';pg.evaluate('scrollTo(0,0)');pg.screenshot(path='k.png')
+    # date vote
+    pg.click('#fab');pg.click('#types [data-v=pub]');pg.fill('#mt','בירה');pg.check('#mpoll');assert pg.is_visible('#mpbox')
+    for d in ('2027-05-04','2027-05-05'): pg.fill('#md',d);pg.fill('#ma','20:00');pg.fill('#mb','23:00');pg.click('[data-a=addopt]')
+    pg.click('[data-a=addopt]');assert pg.locator('#mopts .sh').count()==2;pg.screenshot(path='v0.png');pg.click('#meetf .go');w(150)
+    P=pg.locator('[data-p]');assert P.locator('.op').count()==2;P.locator('[data-a=vote]').nth(1).click();w();assert P.locator('.op.lead').count()==1 and '1 קולות' in P.inner_text()
+    pg.evaluate("()=>{const k=Object.keys(ST).find(k=>k.startsWith('polls/')),i=Object.keys(ST[k].opts).find(i=>ST[k].opts[i].date==='2027-05-05');ST[k].opts[i].w.m2=true;ST[k].none={m3:true};FIRE()}");w()
+    P.locator('[data-a=novote]').click();w();assert '1 קולות' in P.inner_text() and P.locator('[data-a=vote][aria-pressed=true]').count()==0;P.locator('[data-a=vote]').nth(1).click();w();assert '2 קולות' in P.inner_text() and P.locator('[data-a=novote]').get_attribute('aria-pressed')=='false'
+    pg.evaluate('scrollTo(0,0)');pg.screenshot(path='v1.png');pg.click('nav [data-v=free]');assert 'הצבעה על תאריך, 3 מתוך' in pg.inner_text('#soon')
+    pg.click('[data-a=gopoll]');X=P.locator('[data-a=pick]').nth(1);X.click();X.click();w(250);assert pg.locator('[data-p]').count()==0;BR=pg.locator('.meet',has_text='בירה');tx=BR.inner_text();assert '2 מגיעים' in tx and '5.5' in tx,tx
+    # duplicate keeps gear without the claims
+    KK=pg.locator('.meet',has_text='על האש');KK.locator('.mh').click() if KK.locator('.mh').count() else None;KK.locator('[data-a=again]').click();assert pg.input_value('#md')=='2027-02-11' and pg.input_value('#mt')=='על האש';pg.click('#meetf .go');w(150)
+    g=pg.evaluate("()=>Object.values(ST).filter(v=>v.title==='על האש'&&v.date==='2027-02-11')[0].gear");assert [v['t'] for v in g.values()]==['נלקח'] and all(not v['w'] for v in g.values()),g
+    # shifts reminder and who is free now
+    pg.click('nav [data-v=free]');assert 'חסרות משמרות' in pg.inner_text('#late')
+    pg.evaluate("""()=>{const t=Math.floor((Date.now()+2*36e5)/864e5),s=n=>new Date(n*864e5).toISOString().slice(0,10);for(const k of[t-(t+4)%7,t-(t+4)%7+7,t-(t+4)%7-7]){ST['weeks/m0_'+s(k)]={m:'m0',week:s(k),shifts:[]};ST['weeks/m1_'+s(k)]={m:'m1',week:s(k),shifts:[0,1,2,3,4,5,6].flatMap(i=>[['07:00','15:00'],['15:00','23:00'],['23:00','07:00']].map(h=>({d:s(k+i),s:h[0],e:h[1]})))}}FIRE()}""");w()
+    pg.click('[data-a=nowfree]');tx=pg.inner_text('#nowbox');assert '1 פנויים עכשיו' in tx and 'במשמרת עד' in tx,tx;pg.screenshot(path='n.png');pg.click('[data-a=spont]');pg.click('#types [data-v=home]');assert pg.input_value('#ma')[-2:] in ('00','30');pg.click('#meetf [data-a=close]')
+    # statistics
+    pg.click('nav [data-v=stats]');assert 'עוד אין מה לספור' in pg.inner_text('#stats')
+    pg.evaluate("""()=>{const s=n=>new Date(Date.now()-n*864e5).toISOString().slice(0,10);[[3,'putzi',['m0','m1','m2'],['m0']],[6,'bbq',['m0','m1'],['m1']],[9,'pub',['m0','m4','m5'],['m0']],[400,'pub',['m3'],[]]].forEach(([n,t,y,d],i)=>{ST['meets/p'+i]={title:'עבר'+i,type:t,date:s(n),a:'19:00',b:'22:00',by:'m2',drivers:d,draws:1,gear:{a:{t:'כדור',q:2,o:999,w:{m1:3}}}};y.forEach(m=>ST['rsvps/p'+i+'_'+m]={meet:'p'+i,m,st:'yes'});ST['rsvps/p'+i+'_m3']=ST['rsvps/p'+i+'_m3']||{meet:'p'+i,m:'m3',st:'maybe'}});FIRE()}""");w()
+    tx=pg.inner_text('#stats');n=lambda t:pg.locator('.aw',has_text=t).inner_text()
+    assert pg.locator('.br').first.inner_text().split()[-1]=='3' and 'חבר0' in pg.locator('.br').first.inner_text();assert 'חבר0' in n('ההגה הלאומי') and 'חבר1' in n('כתף של ברזל') and '12' in n('כתף של ברזל') and 'חבר2' in n('מנוע החבורה') and 'חבר3' in n('אולי, נראה') and 'חבר0 וחבר1' in n('הצמד'),tx
+    assert pg.locator('#crew,.br .f').first and pg.locator('.br .cr').count()==1 and pg.locator('.br .wh').count()==1
+    pg.evaluate('scrollTo(0,0)');pg.screenshot(path='s1.png',full_page=True);pg.click('[data-a=stp][data-v=year]');assert '3' in pg.inner_text('#sumw')
+    pg.click('nav [data-v=crew]');pg.click('[data-a=starter]');assert '#start' in U(pg.get_attribute('#stwa','href'));pg.click('#d-start [data-a=close]')
     print('ok',pg.evaluate('document.documentElement.scrollWidth'),E);b.close()

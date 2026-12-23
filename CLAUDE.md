@@ -16,8 +16,10 @@ Pages takes a minute or two to deploy.
 
 ## Rules to keep
 - This repository is public. Never commit a community link, a group id, or anyone's data. The part of a link after `#` is that community's key.
-- Data lives at `groups/{32-char id}/{collection}/{doc}`: `members`, `weeks`, `meets`, `rsvps`, `photos`, `meta`. The Firestore rules (text in `adapter.js`) allow access only to someone who knows the id. Do not loosen them to a recursive wildcard: that would allow listing groups.
+- Data lives at `groups/{32-char id}/{collection}/{doc}`: `members`, `weeks`, `meets`, `rsvps`, `photos`, `meta`, `polls`. The Firestore rules (text in `adapter.js`) allow access only to someone who knows the id. Do not loosen them to a recursive wildcard: that would allow listing groups.
 - Event links (`#...|e`) open one event only. A shared event moves to its own group (`meets/X.room` holds that group's id); `adapter.js` merges it back for the community. A guest's device must never receive the community id, and data from such a group must pass through the `clean*` functions. Never put a community link in an event's share text.
+- Start links (`project|key|new`) let anyone open a new, separate community on the same database. They must never carry a community id.
+- `polls` holds open date votes; closing one writes `meets/{same id}` and deletes the poll. Statistics count past meetups by who marked "yes".
 - Existing data must keep loading after every change; add fields with defaults, do not rename them.
 - Shifts: morning 07-15, evening 15-23, night 23-07. A week with no `weeks` document means "not updated yet", not "free".
 - Look: black and blue only. Gear lists start empty; ready items are only suggestions.

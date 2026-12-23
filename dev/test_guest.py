@@ -63,4 +63,8 @@ with sync_playwright() as p:
     # reload keeps the guest signed up; deleting the event closes it
     G.reload(wait_until='domcontentloaded');G.wait_for_selector('.meet .mt');assert not G.is_visible('#join')
     D=A.locator(f'.meet[data-m="{X}"] [data-a=delmeet]');D.click();D.click();w(900);assert not any(R in k for k in DB) and f'groups/{C}/meets/{X}' not in DB and 'כבר לא קיים' in G.inner_text('body'),[k for k in DB if R in k]
+    # a start link opens a separate community and carries no community id
+    c3,N=person();sl=A.evaluate('SITE.startLink()');assert C not in base64.urlsafe_b64decode(sl.split('#')[1]+'==').decode()
+    N.goto(sl,wait_until='domcontentloaded');assert not N.is_visible('#setup') and not N.is_visible('nav');N.screenshot(path='st.png');N.fill('#newcn','חבורה אחרת');N.click('#newcb');N.wait_for_selector('#joinname',state='visible');assert N.inner_text('#appname')=='חבורה אחרת' and 'כפיר' not in N.inner_text('body');join(N,'נועה');w();assert not [x for x in LOG if x[0] is c3 and C in x[2]]
+    A.goto(sl,wait_until='domcontentloaded');A.wait_for_selector('#newcn',state='visible')
     print('ok',E);b.close()
