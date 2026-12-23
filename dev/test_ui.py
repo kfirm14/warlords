@@ -72,6 +72,15 @@ with sync_playwright() as p:
     P.locator('[data-a=novote]').click();w();assert '1 קולות' in P.inner_text() and P.locator('[data-a=vote][aria-pressed=true]').count()==0;P.locator('[data-a=vote]').nth(1).click();w();assert '2 קולות' in P.inner_text() and P.locator('[data-a=novote]').get_attribute('aria-pressed')=='false'
     pg.evaluate('scrollTo(0,0)');pg.screenshot(path='v1.png');pg.click('nav [data-v=free]');assert 'הצבעה על תאריך, 3 מתוך' in pg.inner_text('#soon')
     pg.click('[data-a=gopoll]');X=P.locator('[data-a=pick]').nth(1);X.click();X.click();w(250);assert pg.locator('[data-p]').count()==0;BR=pg.locator('.meet',has_text='בירה');tx=BR.inner_text();assert '2 מגיעים' in tx and '5.5' in tx,tx
+    # lodging vote, inside a date vote and after it closes
+    pg.click('#fab');pg.click('#types [data-v=vac]');pg.fill('#mt','צימר בצפון');pg.check('#mpoll')
+    for d in ('2027-06-03','2027-06-10'): pg.fill('#md',d);pg.locator('#md').dispatch_event('change');pg.fill('#m2',d[:-2]+str(int(d[-2:])+2).zfill(2));pg.click('[data-a=addopt]')
+    pg.click('#meetf .go');w(150)
+    for nm in ('צימר א','צימר ב'): P.locator('[data-a=add][data-k=lodge]').click();pg.fill('#at',nm);pg.fill('#au','https://example.com/z');pg.fill('#ac','900');pg.click('#addf .go');w(90)
+    P.locator('[data-a=take][data-k=lodge]').nth(1).click();w();tx=P.inner_text();assert 'הצבעה על לינה: 2 הצעות' in tx and '1 קולות, מוביל' in tx and '0 קולות' in tx,tx
+    P.locator('details.sec').scroll_into_view_if_needed();pg.screenshot(path='l1.png')
+    P.locator('[data-a=vote]').first.click();w();X=P.locator('[data-a=pick]').first;X.click();X.click();w(250);Z=pg.locator('.meet',has_text='צימר בצפון');tx=Z.inner_text();assert '1 קולות, מוביל' in tx and 'צימר ב' in tx,tx
+    Z.locator('[data-a=take][data-k=lodge]').first.click();w();assert Z.inner_text().count('מוביל')==2;Z.locator('[data-a=rem][data-k=lodge]').first.click();Z.locator('[data-a=rem][data-k=lodge]').first.click();w();assert 'לינה: 1 הצעות' in Z.inner_text() and Z.locator('[data-a=take][data-k=lodge]').count()==1
     # duplicate keeps gear without the claims
     KK=pg.locator('.meet',has_text='על האש');KK.locator('.mh').click() if KK.locator('.mh').count() else None;KK.locator('[data-a=again]').click();assert pg.input_value('#md')=='2027-02-11' and pg.input_value('#mt')=='על האש';pg.click('#meetf .go');w(150)
     g=pg.evaluate("()=>Object.values(ST).filter(v=>v.title==='על האש'&&v.date==='2027-02-11')[0].gear");assert [v['t'] for v in g.values()]==['נלקח'] and all(not v['w'] for v in g.values()),g
